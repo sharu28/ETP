@@ -1,20 +1,26 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Escape to Paradise 2027
 
-# Run and deploy your AI Studio app
+Landing page for Escape to Paradise (ETP) 2027, the Rotaract Round Trip organised by the Rotaract Club of Colombo.
+Live at https://www.escapetoparadiserotaract.com
 
-This contains everything you need to run your app locally.
+## How it's built
 
-View your app in AI Studio: https://ai.studio/apps/drive/12ZvOwxGjbbQKbptKcmlY5w3WcbUIdPWF
+A single static page with no build step:
 
-## Run Locally
+- `index.html`: the whole page (HTML, CSS and a small script).
+- `img/`: city posts for the itinerary, the licensed Yala photo, and `img/past/` photos from ETP 2018.
+- `media/`: Rodrigo's ETP 2018 video testimonial, its poster and English captions.
+- `vercel.json`: tells Vercel to serve the files as they are (no framework, no build).
 
-**Prerequisites:**  Node.js
+Other photos load from Cloudinary (`res.cloudinary.com/ds4xc6fcf`).
 
+## Price states
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+The price shown switches by Sri Lanka time: Early Bird until 20 Dec 2026, Regular until 20 Jan 2027, then "Registration closed".
+To preview another date, add `?now=2027-01-05T10:00:00Z` to the URL.
+
+## Deploying
+
+The Vercel project `etp` deploys `main` to production. Push or merge to `main` to publish.
+
+The previous React/Vite site is in the history at commit `7dd0f3a`.
