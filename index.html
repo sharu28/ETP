@@ -1,47 +1,899 @@
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Escape to Paradise | Sri Lanka Rotaract Trip</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            colors: {
-              tropical: {
-                teal: '#2dd4bf', // teal-400
-                blue: '#0ea5e9', // sky-500
-                orange: '#f97316', // orange-500
-                coral: '#f43f5e', // rose-500
-              }
-            },
-            fontFamily: {
-              sans: ['Inter', 'sans-serif'],
-            }
-          }
-        }
-      }
-    </script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <style>
-      body { font-family: 'Inter', sans-serif; }
-    </style>
-    <script type="importmap">
-{
-  "imports": {
-    "lucide-react": "https://esm.sh/lucide-react@0.475.0",
-    "react-dom/client": "https://esm.sh/react-dom@19.0.0/client",
-    "react": "https://esm.sh/react@19.0.0",
-    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
-    "react/": "https://esm.sh/react@^19.2.3/"
-  }
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Escape to Paradise 2027 · 12–20 March · Sri Lanka's Rotaract Round Trip</title>
+<meta name="description" content="Nine days exploring Sri Lanka with Rotaractors from around the world. Programme 12–20 March 2027, organised by the Rotaract Club of Colombo. Early Bird USD 700 until 20 December 2026.">
+<link rel="canonical" href="https://www.escapetoparadiserotaract.com/">
+<meta property="og:url" content="https://www.escapetoparadiserotaract.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Escape to Paradise 2027 · 12–20 March">
+<meta property="og:description" content="Nine days exploring Sri Lanka with Rotaractors from around the world. Early Bird USD 700 until 20 December 2026.">
+<meta property="og:image" content="https://res.cloudinary.com/ds4xc6fcf/image/upload/f_auto,q_auto,w_1200/v1767509172/rotaractcolombo_1741320157_3582775614832756463_3976884400_tgjtsc.jpg">
+<meta name="theme-color" content="#F5EFE4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://res.cloudinary.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+/* ETP 2027. Direction: a sunlit travel postcard. Tea-country green (the 2027 form's theme colour) + ETP sunset orange on warm sand.
+   Tokens first; everything below uses only these. */
+:root {
+  --sand: #F5EFE4; --paper: #FFFDF8; --ink: #13261D; --ink-2: #3D5147; --muted: #64746B;
+  --leaf: #1F6B4F; --leaf-deep: #154D39; --leaf-soft: #DFEDE5;
+  --sun: #F26A1B; --sun-ink: #B8470B; --sun-soft: #FCE6D5;
+  --line: rgba(19,38,29,.12); --line-2: rgba(19,38,29,.2);
+  --serif: "Fraunces", Georgia, serif; --sans: "DM Sans", -apple-system, "Segoe UI", sans-serif;
+  --t-xs: 12px; --t-sm: 14px; --t-md: 16px; --t-lg: 19px; --t-xl: 26px; --t-2xl: 36px; --t-3xl: 52px; --t-hero: 76px;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 72px; --s9: 112px;
+  --r-sm: 10px; --r-md: 16px; --r-lg: 24px; --r-full: 999px;
+  --shadow-1: 0 1px 2px rgba(19,38,29,.06), 0 4px 12px rgba(19,38,29,.06);
+  --shadow-2: 0 2px 6px rgba(19,38,29,.08), 0 18px 40px rgba(19,38,29,.12);
+  --ease: cubic-bezier(0.23, 1, 0.32, 1); --d-press: 140ms; --d-ui: 240ms;
+  --wrap: 1180px;
 }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
+body { margin: 0; background: var(--sand); color: var(--ink); font-family: var(--sans); font-size: var(--t-md); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; border-radius: 6px; }
+.wrap { width: min(var(--wrap), 100% - 40px); margin: 0 auto; }
+.num { font-variant-numeric: tabular-nums; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; letter-spacing: -0.02em; line-height: 1.08; margin: 0; color: var(--ink); }
+h2 { font-size: var(--t-3xl); }
+h3 { font-size: var(--t-lg); letter-spacing: -0.01em; line-height: 1.25; }
+p { margin: 0; }
+.kicker { font-size: var(--t-xs); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--leaf); }
+.lede { font-size: var(--t-lg); color: var(--ink-2); max-width: 60ch; }
+section { padding: var(--s9) 0; }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: var(--r-full);
+  font-weight: 700; font-size: var(--t-md); text-decoration: none; border: 0; cursor: pointer; touch-action: manipulation; user-select: none;
+  transition: transform var(--d-press) var(--ease), background-color var(--d-ui) var(--ease), box-shadow var(--d-ui) var(--ease); }
+.btn:active { transform: scale(0.97); }
+.btn svg { width: 18px; height: 18px; flex: none; }
+.btn-sun { background: var(--sun); color: #fff; box-shadow: 0 8px 20px rgba(242,106,27,.32); }
+.btn-ghost { background: rgba(255,253,248,.14); color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,253,248,.55); }
+.btn-leaf { background: var(--leaf); color: #fff; }
+.btn-line { background: var(--paper); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line-2); }
+@media (hover: hover) and (pointer: fine) {
+  .btn-sun:hover { background: #E05A0E; }
+  .btn-ghost:hover { background: rgba(255,253,248,.24); }
+  .btn-leaf:hover { background: var(--leaf-deep); }
+  .btn-line:hover { box-shadow: inset 0 0 0 1.5px var(--ink); }
+  .nav a.link:hover { color: var(--ink); }
+}
+
+/* Nav */
+.nav { position: sticky; top: 0; z-index: 30; background: rgba(245,239,228,.9); backdrop-filter: saturate(1.3) blur(12px); -webkit-backdrop-filter: saturate(1.3) blur(12px);
+  border-bottom: 1px solid var(--line); }
+.nav .wrap { display: flex; align-items: center; gap: var(--s5); min-height: 68px; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.brand img { height: 30px; width: auto; }
+.brand .sep { width: 1px; height: 26px; background: var(--line-2); }
+.brand .wm { font-family: var(--serif); font-weight: 700; font-size: 18px; letter-spacing: -0.01em; line-height: 1; }
+.brand .wm small { display: block; font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: .08em; color: var(--muted); margin-top: 3px; }
+.nav .links { display: flex; gap: var(--s5); margin-left: auto; font-size: var(--t-sm); font-weight: 600; }
+.nav a.link { text-decoration: none; color: var(--ink-2); transition: color var(--d-ui) var(--ease); }
+.nav .btn { min-height: 42px; padding: 0 20px; font-size: var(--t-sm); }
+
+/* Hero */
+.hero { position: relative; padding: 0; color: #fff; overflow: hidden; }
+.hero-img { position: absolute; inset: 0; }
+.hero-img img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+.hero-img::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(10,26,19,.35) 0%, rgba(10,26,19,.15) 35%, rgba(10,26,19,.78) 100%),
+              linear-gradient(90deg, rgba(10,26,19,.55) 0%, rgba(10,26,19,0) 60%); }
+.hero .wrap { position: relative; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--s7); align-items: end; min-height: min(860px, 100svh - 68px); padding: var(--s9) 0 var(--s8); }
+.hero .kicker { color: #FFD9BF; }
+.hero h1 { font-size: var(--t-hero); color: #fff; margin-top: var(--s4); max-width: 13ch; font-weight: 600; }
+.hero h1 em { font-style: italic; font-weight: 500; color: #FFD9BF; }
+.hero .lede { color: rgba(255,253,248,.9); margin-top: var(--s5); max-width: 46ch; }
+.hero .ctas { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s6); }
+.l-short { display: none; }
+.photo-note { position: absolute; right: 20px; bottom: 14px; font-size: 11px; color: rgba(255,253,248,.7); }
+
+/* Signature: the boarding pass */
+.pass { background: var(--paper); color: var(--ink); border-radius: var(--r-lg); box-shadow: var(--shadow-2); position: relative; overflow: hidden; }
+.pass-top { padding: 22px 24px 18px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; }
+.pass-top .code { font-family: var(--serif); font-size: 30px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
+.pass-top .city { font-size: 11px; color: var(--muted); margin-bottom: 4px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.pass-top .to { text-align: right; }
+.pass-top .mid { display: grid; justify-items: center; color: var(--leaf); }
+.pass-top .mid svg { width: 64px; height: 20px; }
+.pass-top .mid i { font-style: normal; }
+.pass-top .mid span { white-space: nowrap; font-size: var(--t-xs); font-weight: 700; color: var(--leaf); margin-top: 2px; }
+.perf { position: relative; height: 0; border-top: 2px dashed var(--line-2); margin: 0 18px; }
+.perf::before, .perf::after { content: ""; position: absolute; top: -12px; width: 22px; height: 22px; border-radius: 50%; background: rgba(19,38,29,.55); }
+.perf::before { left: -30px; } .perf::after { right: -30px; }
+.pass-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 18px; padding: 18px 24px 8px; }
+.pass-grid .k { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.pass-grid .v { font-weight: 700; font-size: var(--t-md); margin-top: 2px; line-height: 1.3; }
+.pass-price { margin: 10px 16px 16px; padding: 14px 16px; border-radius: var(--r-md); background: var(--sun-soft); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.pass-price .p { font-family: var(--serif); font-size: 32px; font-weight: 700; color: var(--sun-ink); line-height: 1; }
+.pass-price .p small { font-family: var(--sans); font-size: var(--t-xs); font-weight: 700; color: var(--sun-ink); margin-left: 4px; }
+.pass-price .t { font-size: var(--t-sm); font-weight: 600; color: var(--ink-2); text-align: right; line-height: 1.35; }
+.pass-price .t b { color: var(--sun-ink); }
+
+/* About */
+.about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s8); align-items: center; }
+.about h2 { margin-top: var(--s3); }
+.about .lede { margin-top: var(--s5); }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s4); margin-top: var(--s6); }
+.fact { border-top: 2px solid var(--leaf); padding-top: var(--s3); }
+.fact b { display: block; font-family: var(--serif); font-size: var(--t-2xl); font-weight: 600; line-height: 1; color: var(--leaf-deep); }
+.fact span { font-size: var(--t-sm); color: var(--ink-2); display: block; margin-top: 6px; line-height: 1.4; }
+.collage { position: relative; aspect-ratio: 5 / 5.4; }
+.collage figure { margin: 0; position: absolute; border-radius: var(--r-md); overflow: hidden; box-shadow: var(--shadow-2); background: var(--paper); padding: 8px 8px 30px; }
+.collage figure img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; }
+.collage figcaption { position: absolute; left: 12px; bottom: 7px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.collage .c1 { width: 64%; height: 60%; left: 0; top: 4%; transform: rotate(-3deg); }
+.collage .c2 { width: 56%; height: 52%; right: 0; bottom: 0; transform: rotate(2.5deg); }
+
+/* Itinerary: intro + boarding pass, route bar, photo timeline */
+.when { background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); scroll-margin-top: 68px; }
+.when-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: var(--s8); align-items: center; }
+.when-intro h2 { margin-top: var(--s3); max-width: 16ch; }
+.when-intro .lede { margin-top: var(--s5); max-width: 52ch; }
+.when .pass { background: var(--paper); box-shadow: 0 0 0 1px var(--line), var(--shadow-2); transform: rotate(1.2deg); }
+.when .perf::before, .when .perf::after { background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); }
+
+.route { list-style: none; margin: var(--s8) 0 0; padding: var(--s5) 0; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr));
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.route li { position: relative; }
+.route li::before { content: ""; position: absolute; top: 10px; left: 50%; width: 100%; border-top: 2px dashed var(--line-2); }
+.route li:last-child::before { display: none; }
+.route a { position: relative; display: grid; justify-items: center; text-align: center; gap: 2px; padding: 0 4px; text-decoration: none; border-radius: var(--r-sm); }
+.route .dot { width: 22px; height: 22px; border-radius: 50%; background: var(--paper); box-shadow: inset 0 0 0 2px var(--leaf); display: grid; place-items: center; margin-bottom: 10px;
+  transition: transform var(--d-ui) var(--ease), background-color var(--d-ui) var(--ease); }
+.route .dot::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--leaf); transition: background-color var(--d-ui) var(--ease); }
+.route .coast .dot { box-shadow: inset 0 0 0 2px var(--sun); }
+.route .coast .dot::after { background: var(--sun); }
+.route .n { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--leaf); }
+.route .coast .n { color: var(--sun-ink); }
+.route b { font-family: var(--serif); font-weight: 600; font-size: 17px; line-height: 1.15; letter-spacing: -0.01em; }
+.route .dt { font-size: 12px; font-weight: 600; color: var(--muted); }
+
+.itin { list-style: none; margin: var(--s7) auto 0; padding: 0; position: relative; max-width: 1040px; }
+.itin::before { content: ""; position: absolute; left: 13px; top: 14px; bottom: 14px; border-left: 2px dashed var(--line-2); }
+.itin > li { position: relative; padding-left: 60px; scroll-margin-top: 96px; }
+.itin > li + li { margin-top: var(--s4); }
+.itin .pin { position: absolute; left: 2px; top: 50%; margin-top: -13px; width: 26px; height: 26px; border-radius: 50%; background: var(--paper); box-shadow: inset 0 0 0 2px var(--leaf); display: grid; place-items: center; }
+.itin .pin::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--leaf); }
+.itin .coast .pin { box-shadow: inset 0 0 0 2px var(--sun); }
+.itin .coast .pin::after { background: var(--sun); }
+.itin .edge { padding-top: 2px; padding-bottom: 2px; }
+.itin .edge .pin { top: 50%; margin-top: -13px; background: var(--ink); box-shadow: none; color: #fff; }
+.itin .edge .pin::after { display: none; }
+.itin .edge .pin svg { width: 14px; height: 14px; }
+.itin .edge p { font-size: var(--t-sm); color: var(--ink-2); padding: 12px 0; }
+.itin .edge b { color: var(--ink); }
+
+.dcard { display: grid; grid-template-columns: 320px minmax(0, 1fr); background: var(--paper); border-radius: var(--r-lg); overflow: hidden;
+  box-shadow: 0 0 0 1px var(--line), var(--shadow-1); transition: box-shadow var(--d-ui) var(--ease); }
+.dcard .ph { position: relative; overflow: hidden; background: var(--leaf-soft); min-height: 210px; }
+.dcard .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%);
+  transform-origin: var(--pos, 50% 50%); transition: transform 900ms var(--ease); }
+.dcard .ph img.post { transform: scale(var(--z, 1.22)); }
+.dcard .ph .cr { position: absolute; left: 10px; bottom: 10px; font-size: 11px; font-weight: 600; color: #fff; background: rgba(10,26,19,.55); padding: 2px 8px; border-radius: var(--r-full);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.dcard .bd { padding: var(--s5) var(--s6); display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+.dcard .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.dcard .meta span + span::before { content: "·"; margin-right: 12px; color: var(--line-2); }
+.dcard .meta .dno { color: var(--leaf); }
+.coast .dcard .meta .dno { color: var(--sun-ink); }
+.dcard h3 { font-size: var(--t-2xl); line-height: 1.05; letter-spacing: -0.02em; }
+.dcard .acts { list-style: none; margin: var(--s3) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.dcard .acts li { font-size: var(--t-sm); font-weight: 600; line-height: 1.3; color: var(--ink-2); background: var(--sand); padding: 7px 13px; border-radius: var(--r-full); }
+.coast .dcard .acts li { background: #FBF0E6; }
+.itin-note { max-width: 1040px; margin: var(--s5) auto 0; padding-left: 60px; }
+@media (hover: hover) and (pointer: fine) {
+  .route a:hover .dot { transform: scale(1.18); background: var(--leaf-soft); }
+  .route .coast a:hover .dot { background: var(--sun-soft); }
+  .dcard:hover { box-shadow: 0 0 0 1px var(--line), var(--shadow-2); }
+  .dcard:hover .ph img { transform: scale(1.05); }
+  .dcard:hover .ph img.post { transform: scale(calc(var(--z, 1.22) * 1.05)); }
+}
+.tba { display: flex; gap: 14px; align-items: flex-start; margin-top: var(--s5); padding: 16px 18px; border-radius: var(--r-md); border: 1.5px dashed var(--line-2); color: var(--ink-2); font-size: var(--t-sm); }
+.tba svg { width: 20px; height: 20px; flex: none; color: var(--sun-ink); margin-top: 1px; }
+.tba b { color: var(--ink); }
+
+/* Places */
+.places-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s7); align-items: end; }
+.places { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s4); margin-top: var(--s7); }
+.place { background: var(--paper); border-radius: var(--r-md); padding: var(--s5); box-shadow: var(--shadow-1); display: grid; grid-template-columns: 48px 1fr; gap: 16px; align-items: start; }
+.place .ic { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: var(--leaf-soft); color: var(--leaf); }
+.place .ic svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.place .ic.sea { background: var(--sun-soft); color: var(--sun-ink); }
+.place .tag { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.place h3 { font-size: var(--t-xl); margin-top: 2px; }
+.place p { font-size: var(--t-sm); color: var(--ink-2); margin-top: 6px; line-height: 1.5; }
+.place.wide { grid-column: span 1; }
+.src { font-size: 12px; color: var(--muted); margin-top: var(--s4); }
+
+/* Past trips wall */
+.wall { columns: 4 220px; column-gap: 12px; margin-top: var(--s7); }
+.wall figure, .wall-more { break-inside: avoid; margin: 0 0 12px; position: relative; border-radius: var(--r-md); overflow: hidden; background: var(--leaf-soft); display: block; }
+.wall img { width: 100%; height: auto; transition: transform 900ms var(--ease); }
+.wall figcaption { position: absolute; left: 10px; bottom: 10px; background: rgba(255,253,248,.92); color: var(--ink); font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: var(--r-full); }
+.wall-more { background: var(--leaf); color: #fff; text-decoration: none; padding: var(--s5); display: grid; gap: 6px; }
+.wall-more .kicker { color: #A8D8C0; }
+.wall-more b { font-family: var(--serif); font-size: var(--t-xl); font-weight: 600; line-height: 1.1; overflow-wrap: anywhere; }
+.wall-more svg { width: 22px; height: 22px; margin-top: 6px; }
+@media (hover: hover) and (pointer: fine) { .wall figure:hover img { transform: scale(1.04); } .wall-more:hover { background: var(--leaf-deep); } }
+
+/* Package */
+.pkg { background: var(--leaf-deep); color: #fff; }
+.pkg h2 { color: #fff; }
+.pkg .kicker { color: #A8D8C0; }
+.pkg .lede { color: rgba(255,255,255,.82); }
+.pkg-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--s7); margin-top: var(--s7); align-items: start; }
+.lists { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s5); }
+.list h3 { color: #fff; font-family: var(--sans); font-size: var(--t-sm); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.list ul { list-style: none; margin: var(--s3) 0 0; padding: 0; }
+.list li { display: grid; grid-template-columns: 22px 1fr; gap: 8px; padding: 10px 0; border-top: 1px solid rgba(255,255,255,.14); font-size: var(--t-md); line-height: 1.45; }
+.list li svg { width: 18px; height: 18px; margin-top: 3px; }
+.list.no li { color: rgba(255,255,255,.72); }
+.tiers { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); }
+.tier { background: var(--paper); color: var(--ink); border-radius: var(--r-lg); padding: var(--s5); position: relative; display: flex; flex-direction: column; }
+.tier .nm { font-size: var(--t-sm); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.tier .pr { font-family: var(--serif); font-size: 56px; font-weight: 700; line-height: 1; margin-top: var(--s3); letter-spacing: -0.03em; }
+.tier .pr small { font-family: var(--sans); font-size: var(--t-sm); font-weight: 700; color: var(--muted); margin-left: 4px; letter-spacing: 0; }
+.tier .when2 { font-size: var(--t-sm); color: var(--ink-2); margin-top: var(--s3); }
+.tier .btn { margin-top: var(--s5); width: 100%; }
+.tier.live { box-shadow: 0 0 0 3px var(--sun); }
+.tier .badge { background: var(--sun); color: #fff; font-size: 11px; letter-spacing: .08em; padding: 4px 10px; border-radius: var(--r-full); }
+.tier.past { opacity: .55; }
+.tier.past .badge { background: var(--muted); }
+.count { display: flex; align-items: baseline; gap: 6px; margin-top: var(--s3); font-weight: 700; color: var(--sun-ink); font-size: var(--t-sm); }
+.count b { font-family: var(--serif); font-size: var(--t-xl); }
+.rule { margin-top: var(--s4); font-size: var(--t-sm); color: rgba(255,255,255,.82); }
+.pkg .tba { border-color: rgba(255,255,255,.3); color: rgba(255,255,255,.85); }
+.pkg .tba b { color: #fff; }
+.pkg .tba svg { color: #FFB384; }
+
+/* Who */
+.who { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s4); margin-top: var(--s7); }
+.who-card { background: var(--paper); border-radius: var(--r-md); padding: var(--s5); box-shadow: var(--shadow-1); }
+.who-card b { display: block; font-family: var(--serif); font-size: var(--t-2xl); color: var(--leaf-deep); line-height: 1.05; font-weight: 600; }
+.who-card span { display: block; margin-top: var(--s2); color: var(--ink-2); font-size: var(--t-sm); }
+
+/* Stories */
+.stories { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: var(--s5); margin-top: var(--s7); align-items: start; }
+.stories .story { grid-column: 2; }
+.vstory { grid-row: span 2; }
+.vwrap { position: relative; aspect-ratio: 9 / 16; border-radius: var(--r-lg); overflow: hidden; background: var(--ink); box-shadow: var(--shadow-2); }
+.vwrap video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.vcover { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: var(--s3); padding: var(--s5); color: #fff;
+  background: linear-gradient(180deg, rgba(10,26,19,0) 35%, rgba(10,26,19,.88) 100%); transition: opacity var(--d-ui) var(--ease); }
+.vwrap.playing .vcover { opacity: 0; pointer-events: none; }
+.vplay { width: 60px; height: 60px; border: 0; flex: none; margin-bottom: var(--s2); border-radius: 50%; cursor: pointer; display: grid; place-items: center;
+  background: rgba(255,253,248,.92); color: var(--sun-ink); box-shadow: 0 10px 30px rgba(0,0,0,.3); transition: transform var(--d-press) var(--ease); }
+.vplay svg { width: 24px; height: 24px; margin-left: 3px; }
+.vplay:active { transform: scale(.94); }
+.vq { font-family: var(--serif); font-size: var(--t-lg); line-height: 1.35; font-weight: 500; }
+.vwho b { display: block; }
+.vwho span { font-size: 13px; color: rgba(255,255,255,.8); }
+@media (hover: hover) and (pointer: fine) { .vplay:hover { transform: scale(1.06); } }
+.story { background: var(--paper); border-radius: var(--r-lg); padding: var(--s6); box-shadow: var(--shadow-1); display: flex; flex-direction: column; gap: var(--s5); }
+.story blockquote { margin: 0; font-family: var(--serif); font-size: var(--t-lg); line-height: 1.5; font-weight: 500; color: var(--ink); }
+.story .who2 { display: flex; align-items: center; gap: 12px; margin-top: auto; }
+.story .who2 img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; flex: none; }
+.story .who2 b { display: block; }
+.story .who2 span { font-size: var(--t-sm); color: var(--muted); }
+
+/* FAQ */
+.faq-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: var(--s8); }
+.faq details { border-top: 1px solid var(--line-2); }
+.faq details:last-child { border-bottom: 1px solid var(--line-2); }
+.faq summary { list-style: none; cursor: pointer; padding: 20px 0; display: flex; justify-content: space-between; gap: 16px; font-weight: 700; font-size: var(--t-lg); line-height: 1.35; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary svg { width: 22px; height: 22px; flex: none; transition: transform var(--d-ui) var(--ease); color: var(--leaf); margin-top: 2px; }
+.faq details[open] summary svg { transform: rotate(45deg); }
+.faq .a { padding: 0 0 20px; color: var(--ink-2); max-width: 62ch; }
+.faq .a p + p { margin-top: 8px; }
+.faq .a .tbd { display: inline-block; font-size: 12px; font-weight: 700; color: var(--sun-ink); background: var(--sun-soft); border-radius: var(--r-full); padding: 1px 10px; margin-right: 6px; }
+
+/* Final CTA + contact */
+.final { padding: var(--s8) 0 var(--s9); }
+.final-card { position: relative; border-radius: var(--r-lg); overflow: hidden; color: #fff; padding: var(--s8) var(--s7); }
+.final-card .bg { position: absolute; inset: 0; }
+.final-card .bg img { width: 100%; height: 100%; object-fit: cover; }
+.final-card .bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(21,77,57,.95) 0%, rgba(21,77,57,.8) 50%, rgba(21,77,57,.35) 100%); }
+.final-card .in { position: relative; max-width: 620px; }
+.final-card h2 { color: #fff; }
+.final-card p.l { margin-top: var(--s4); color: rgba(255,255,255,.88); font-size: var(--t-lg); }
+.final-card .ctas { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s6); }
+.contacts { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s4); margin-top: var(--s6); }
+.contact { background: var(--paper); border-radius: var(--r-md); padding: 18px 20px; box-shadow: var(--shadow-1); text-decoration: none; display: grid; gap: 2px; transition: transform var(--d-press) var(--ease); }
+.contact:active { transform: scale(0.98); }
+.contact .k { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.contact .v { font-weight: 700; font-size: var(--t-md); word-break: break-word; }
+@media (hover: hover) and (pointer: fine) { .contact:hover { box-shadow: var(--shadow-2); } }
+
+footer { border-top: 1px solid var(--line); padding: var(--s7) 0; font-size: var(--t-sm); color: var(--muted); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s5); align-items: center; justify-content: space-between; }
+footer .logos { display: flex; align-items: center; gap: var(--s5); }
+footer .logos img { height: 34px; width: auto; }
+footer .logos img.pad { height: 64px; margin: -15px -12px; }
+footer .logos img.pad:first-child { margin-left: -6px; }
+footer .fl { display: flex; flex-wrap: wrap; gap: var(--s4); }
+footer a { text-decoration: none; font-weight: 600; color: var(--ink-2); }
+
+/* v2: day plan, city posts, planned tags */
+.planned { display: inline-flex; align-items: center; gap: 6px; font-family: var(--sans); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--sun-ink); background: var(--sun-soft); border-radius: var(--r-full); padding: 3px 10px; vertical-align: middle; }
+.planned.on-dark { background: rgba(255,179,132,.18); color: #FFC9A6; margin-left: 6px; }
+.contacts { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 760px; }
+@media (max-width: 600px) {
+}
+
+/* Hero: trip facts row (the boarding pass now lives in the itinerary) */
+.hero .wrap { grid-template-columns: minmax(0, 1fr); }
+.hero-meta { list-style: none; margin: var(--s6) 0 0; padding: var(--s4) 0 0; display: flex; flex-wrap: wrap; gap: var(--s3) var(--s6);
+  border-top: 1px solid rgba(255,253,248,.28); max-width: 560px; }
+.hero-meta li { display: grid; gap: 1px; }
+.hero-meta b { font-size: var(--t-md); font-weight: 700; color: #fff; }
+.hero-meta span { font-size: var(--t-sm); color: rgba(255,253,248,.78); }
+
+/* Sticky mobile CTA */
+.mcta { display: none; }
+
+/* Entrance (once, short; off for reduced motion) */
+@media (prefers-reduced-motion: no-preference) {
+  .rise { opacity: 0; transform: translateY(14px); transition: opacity 600ms var(--ease), transform 600ms var(--ease); }
+  .rise.in { opacity: 1; transform: none; }
+}
+
+/* Responsive */
+@media (max-width: 1080px) {
+  :root { --t-hero: 60px; --t-3xl: 44px; }
+  .nav .links { display: none; }
+  .nav .btn { margin-left: auto; }
+  .contacts { grid-template-columns: repeat(2, 1fr); }
+  .places { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 900px) {
+  section { padding: var(--s8) 0; }
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: var(--s6); padding: var(--s8) 0 var(--s6); min-height: 0; }
+  .hero h1 { max-width: 14ch; }
+  .about, .places-head, .pkg-grid, .faq-grid { grid-template-columns: minmax(0, 1fr); gap: var(--s6); }
+  .collage { max-width: 520px; width: 100%; }
+  .when-intro { grid-template-columns: minmax(0, 1fr); gap: var(--s7); }
+  .when .pass { max-width: 440px; width: 100%; transform: none; }
+  .route { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 118px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none;
+    margin-left: -20px; margin-right: -20px; padding-left: 8px; padding-right: 8px; overscroll-behavior-x: contain; }
+  .route::-webkit-scrollbar { display: none; }
+  .route li { scroll-snap-align: start; }
+  .dcard { grid-template-columns: minmax(0, 1fr); }
+  .dcard .ph { min-height: 0; aspect-ratio: 21 / 9; }
+  .who { grid-template-columns: minmax(0, 1fr); }
+  .stories { grid-template-columns: minmax(0, 1fr); }
+  .stories .story { grid-column: auto; }
+  .vstory { grid-row: auto; max-width: 360px; width: 100%; justify-self: center; }
+  .wall { columns: 2 150px; column-gap: 8px; } .wall figure, .wall-more { margin-bottom: 8px; }
+}
+@media (max-width: 600px) {
+  :root { --t-hero: 44px; --t-3xl: 34px; --t-2xl: 30px; --t-lg: 17px; }
+  .wrap { width: min(var(--wrap), 100% - 32px); }
+  body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .brand img { height: 24px; }
+  .brand .wm { font-size: 16px; }
+  .nav .btn { display: none; }
+  .hero .ctas .btn { flex: 1 1 100%; }
+  .hero .ctas .btn-ghost, .hero-meta { display: none; }
+  .l-long { display: none; } .l-short { display: inline; }
+  .hero .wrap { min-height: calc(100svh - 60px - 76px); align-content: end; padding: var(--s8) 0 var(--s6); }
+  .hero-img img { object-position: 62% 30%; }
+  .route { margin-left: -16px; margin-right: -16px; grid-auto-columns: 104px; }
+  .itin::before { left: 10px; }
+  .itin > li { padding-left: 36px; }
+  .itin .pin { left: 0; top: 18px; margin-top: 0; width: 22px; height: 22px; }
+  .itin .pin::after { width: 8px; height: 8px; }
+  .itin .edge .pin { margin-top: -11px; }
+  .itin .edge .pin svg { width: 12px; height: 12px; }
+  .dcard { grid-template-columns: minmax(0, 1fr); border-radius: var(--r-md); }
+  .dcard .ph { min-height: 0; aspect-ratio: 16 / 9; }
+  .dcard .bd { padding: var(--s4) var(--s4) var(--s5); }
+  .dcard h3 { font-size: 26px; }
+  .dcard .acts li { font-size: 13px; padding: 6px 11px; }
+  .itin-note { padding-left: 36px; }
+  .dcard .meta span:nth-child(3) { display: none; }
+  .route { margin-top: var(--s6); }
+  .hero-meta { gap: var(--s3) var(--s5); }
+  .hero-meta li:nth-child(3) { display: none; }
+  .pass-top .code { font-size: 23px; }
+  .pass-top { padding: 18px 18px 16px; gap: 8px; }
+  .pass-top .mid svg { width: 44px; }
+  .pass-top .mid .mp { display: none; }
+  .pass-grid { grid-template-columns: 1fr 1fr; }
+  .pass-price { flex-direction: column; align-items: flex-start; }
+  .pass-price .t { text-align: left; }
+  .facts { grid-template-columns: 1fr 1fr 1fr; gap: var(--s3); }
+  .fact b { font-size: 26px; }
+  .places { grid-template-columns: minmax(0, 1fr); }
+  .lists, .tiers { grid-template-columns: minmax(0, 1fr); }
+  .tier .pr { font-size: 48px; }
+  .final-card { padding: var(--s7) var(--s5); }
+  .final-card .bg::after { background: linear-gradient(180deg, rgba(21,77,57,.9) 0%, rgba(21,77,57,.92) 100%); }
+  .contacts { grid-template-columns: minmax(0, 1fr); }
+  .mcta { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; gap: 10px; align-items: center;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(255,253,248,.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid var(--line); }
+  .mcta .t { font-size: 13px; line-height: 1.3; color: var(--ink-2); flex: 1; }
+  .mcta .t b { display: block; color: var(--ink); font-size: 15px; }
+  .mcta .btn { min-height: 48px; padding: 0 22px; }
+  .photo-note { position: static; padding: 0 16px 12px; text-align: right; }
+  .hero-img::after { background: linear-gradient(180deg, rgba(10,26,19,.2) 0%, rgba(10,26,19,.25) 38%, rgba(10,26,19,.8) 62%, rgba(10,26,19,.92) 100%); }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19.5 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-plane" viewBox="0 0 24 24"><path d="M10.2 13.8 4 11.5l1.3-1.3 7 .6 4.2-4.2c.8-.8 2.1-.8 2.8 0 .8.8.8 2 0 2.8l-4.2 4.2.6 7-1.3 1.3-2.3-6.2-3.2 3.2.3 2.2-1 1-1.4-3-3-1.4 1-1 2.2.3z" fill="currentColor"/></symbol>
+    <symbol id="i-mail"viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Escape to Paradise 2027, home">
+      <img src="https://res.cloudinary.com/ds4xc6fcf/image/upload/f_auto,q_auto,fl_strip_profile,dpr_auto,c_scale,w_300/v1768984509/logo-300x55_a2lqhv.png" alt="Rotaract Club of Colombo" width="164" height="30">
+      <span class="sep" aria-hidden="true"></span>
+      <span class="wm">Escape to Paradise<small>2027 EDITION</small></span>
+    </a>
+    <nav class="links" aria-label="Sections">
+      <a class="link" href="#trip">The trip</a>
+      <a class="link" href="#itinerary">Itinerary</a>
+      <a class="link" href="#places">Past trips</a>
+      <a class="link" href="#price">Price</a>
+      <a class="link" href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-sun" href="https://forms.gle/svmxs3iqLrAQ8rUz8" target="_blank" rel="noopener">Register</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="h1">
+    <div class="hero-img"><img src="https://res.cloudinary.com/ds4xc6fcf/image/upload/f_auto,q_auto,w_2000/v1767509172/rotaractcolombo_1741320157_3582775614832756463_3976884400_tgjtsc.jpg" alt="ETP travellers on the scenic train through Sri Lanka's tea country" fetchpriority="high"></div>
+    <div class="wrap">
+      <div>
+        <p class="kicker">Registrations open · ETP 2027</p>
+        <h1 id="h1">Nine days in <em>paradise</em> with Rotaractors.</h1>
+        <p class="lede"><span class="l-long">Join the Rotaract Club of Colombo for an unforgettable journey across Sri Lanka, from green mountains to golden beaches, with Rotaractors from around the world.</span><span class="l-short">A journey across Sri Lanka with Rotaractors from around the world.</span></p>
+        <div class="ctas">
+          <a class="btn btn-sun" href="https://forms.gle/svmxs3iqLrAQ8rUz8" target="_blank" rel="noopener">Register for ETP 2027 <svg><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-ghost" href="#itinerary">See the itinerary</a>
+        </div>
+        <ul class="hero-meta" aria-label="Trip at a glance">
+          <li><b class="num">12–20 Mar 2027</b><span>Colombo round trip</span></li>
+          <li><b class="num" data-hero-price>$700 USD</b><span data-hero-note>Early Bird</span></li>
+          <li><b class="num">Up to 8</b><span>travellers</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="photo-note">Photo from a past ETP</p>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="trip" aria-labelledby="h-about">
+    <div class="wrap about">
+      <div class="rise">
+        <p class="kicker">Since 2009</p>
+        <h2 id="h-about">Sri Lanka's premier Rotaract Round Trip.</h2>
+        <p class="lede">Escape to Paradise is organised by the Rotaract Club of Colombo, the first Rotaract club in Sri Lanka. It is the longest running, and currently the only, Rotaract Roundtrip in Sri Lanka: a journey to share the island's culture, natural beauty and hospitality with Rotaractors from around the world.</p>
+        <div class="facts">
+          <div class="fact"><b class="num">9</b><span>day programme, 12–20 March 2027</span></div>
+          <div class="fact"><b class="num">9</b><span>places, mountains to beaches</span></div>
+          <div class="fact"><b class="num">8</b><span>travellers at most, one small group</span></div>
+        </div>
+      </div>
+      <div class="collage rise" aria-hidden="false">
+        <figure class="c1"><img src="https://res.cloudinary.com/ds4xc6fcf/image/upload/f_auto,q_auto,w_900/v1767509179/2023_-_6_bdwzrd.jpg" alt="ETP group at the base of Sigiriya rock" loading="lazy"><figcaption>Sigiriya · past ETP</figcaption></figure>
+        <figure class="c2"><img src="https://res.cloudinary.com/ds4xc6fcf/image/upload/f_auto,q_auto,w_900/v1767509172/rotaractcolombo_1741320157_3582775614816120025_3976884400_akah5h.jpg" alt="ETP group at the 98 sculpture in the hill country" loading="lazy"><figcaption>Hill country · past ETP</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ITINERARY -->
+  <section class="when" id="itinerary" aria-labelledby="h-when">
+    <div class="wrap">
+      <div class="when-intro">
+        <div class="rise">
+          <p class="kicker">The itinerary</p>
+          <h2 id="h-when">Nine days, one loop around the island.</h2>
+          <p class="lede">Arrive in Colombo on 11 March, travel 12–20 March, fly home on 21 March. Rock fortresses and temples, tea country, a safari, then the south coast.</p>
+          <p style="margin-top:var(--s5)"><span class="planned">Planned · subject to change</span></p>
+        </div>
+
+        <aside class="pass" aria-label="Trip summary">
+          <div class="pass-top">
+            <div><div class="city">Start</div><div class="code">Colombo</div></div>
+            <div class="mid" aria-hidden="true"><svg viewBox="0 0 64 20"><path d="M2 10h56" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 4"/><path d="m54 5 6 5-6 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>9 days<i class="mp"> · 9 places</i></span></div>
+            <div class="to"><div class="city">Finish</div><div class="code">Colombo</div></div>
+          </div>
+          <div class="perf" aria-hidden="true"></div>
+          <div class="pass-grid">
+            <div><div class="k">Arrive</div><div class="v">Thu 11 March 2027</div></div>
+            <div><div class="k">Depart</div><div class="v">Sun 21 March 2027</div></div>
+            <div><div class="k">Group</div><div class="v">Up to 8 travellers</div></div>
+            <div><div class="k">Who</div><div class="v">Rotaract &amp; Rotary members</div></div>
+          </div>
+          <div class="pass-price">
+            <div class="p num" data-price>$700<small>USD</small></div>
+            <div class="t" data-price-note>Early Bird until <b>20 Dec 2026</b><br><span data-days></span></div>
+          </div>
+        </aside>
+      </div>
+
+      <ol class="route" aria-label="Route overview">
+        <li><a href="#day-1"><span class="dot"></span><span class="n num">Day 01</span><b>Colombo</b><span class="dt">Fri 12</span></a></li>
+        <li><a href="#day-2"><span class="dot"></span><span class="n num">Day 02</span><b>Sigiriya</b><span class="dt">Sat 13</span></a></li>
+        <li><a href="#day-3"><span class="dot"></span><span class="n num">Day 03</span><b>Kandy</b><span class="dt">Sun 14</span></a></li>
+        <li><a href="#day-4"><span class="dot"></span><span class="n num">Day 04</span><b>Nuwara Eliya</b><span class="dt">Mon 15</span></a></li>
+        <li><a href="#day-5"><span class="dot"></span><span class="n num">Day 05</span><b>Ella</b><span class="dt">Tue 16</span></a></li>
+        <li class="coast"><a href="#day-6"><span class="dot"></span><span class="n num">Day 06</span><b>Yala</b><span class="dt">Wed 17</span></a></li>
+        <li class="coast"><a href="#day-7"><span class="dot"></span><span class="n num">Day 07</span><b>Ahangama</b><span class="dt">Thu 18</span></a></li>
+        <li class="coast"><a href="#day-8"><span class="dot"></span><span class="n num">Day 08</span><b>Galle</b><span class="dt">Fri 19</span></a></li>
+        <li><a href="#day-9"><span class="dot"></span><span class="n num">Day 09</span><b>Colombo</b><span class="dt">Sat 20</span></a></li>
+      </ol>
+
+      <ol class="itin" id="trip-plan" aria-label="The plan, day by day">
+        <li class="edge"><span class="pin" aria-hidden="true"><svg><use href="#i-plane"/></svg></span><p><b>Thu 11 March</b> · Arrivals in Colombo</p></li>
+
+        <li id="day-1" class="rise"><span class="pin" aria-hidden="true"></span>
+          <article class="dcard">
+            <div class="ph"><img class="post" src="img/colombo.webp" alt="Colombo skyline with the Lotus Tower" style="--pos:50% 78%" loading="lazy"></div>
+            <div class="bd">
+              <p class="meta"><span class="dno num">Day 01</span><span>Fri 12 Mar</span><span>The capital</span></p>
+              <h3>Colombo</h3>
+              <ul class="acts"><li>Explore Colombo</li><li>Opening ceremony</li><li>Night at Bolgoda</li></ul>
+            </div>
+          </article>
+        </li>
+
+        <li id="day-2" class="rise"><span class="pin" aria-hidden="true"></span>
+          <article class="dcard">
+            <div class="ph"><img class="post" src="img/sigiriya.webp" alt="Sigiriya rock rising above the forest at sunset" style="--pos:40% 62%" loading="lazy"></div>
+            <div class="bd">
+              <p class="meta"><span class="dno num">Day 02</span><span>Sat 13 Mar</span><span>Cultural Triangle</span></p>
+              <h3>Sigiriya</h3>
+              <ul class="acts"><li>Millennium Elephant Foundation</li><li>Guided sunset climb of Sigiriya</li></ul>
+            </div>
+          </article>
+        </li>
+
+        <li id="day-3" class="rise"><span class="pin" aria-hidden="true"></span>
+          <article class="dcard">
+            <div class="ph"><img class="post" src="img/kandy.webp" alt="Kandy and its lake from above" style="--pos:50% 66%" loading="lazy"></div>
+            <div class="bd">
+              <p class="meta"><span class="dno num">Day 03</span><span>Sun 14 Mar</span><span>Cultural Triangle</span></p>
+              <h3>Dambulla &amp; Kandy</h3>
+              <ul class="acts"><li>Pidurangala morning climb</li><li>Dambulla cave temple</li><li>Temple of the Tooth</li><li>Kandyan dance show</li></ul>
+            </div>
+          </article>
+        </li>
+
+        <li id="day-4" class="rise"><span class="pin" aria-hidden="true"></span>
+          <article class="dcard">
+            <div class="ph"><img class="post" src="img/nuwara-eliya.webp" alt="Tea fields in the hills around Nuwara Eliya" style="--pos:50% 78%;--z:1.75" loading="lazy"></div>
+            <div class="bd">
+              <p class="meta"><span class="dno num">Day 04</span><span>Mon 15 Mar</span><span>Hill country</span></p>
+              <h3>Nuwara Eliya</h3>
+              <ul class="acts"><li>Ambuluwawa tower</li><li>Tea estate visit</li></ul>
+            </div>
+          </article>
+        </li>
+
+        <li id="day-5" class="rise"><span class="pin" aria-hidden="true"></span>
+          <article class="dcard">
+            <div class="ph"><img class="post" src="img/ella.webp" alt="The Nine Arch Bridge in Ella" style="--pos:50% 66%" loading="lazy"></div>
+            <div class="bd">
+              <p class="meta"><span class="dno num">Day 05</span><span>Tue 16 Mar</span><span>Hill country</span></p>
+              <h3>Ella</h3>
+              <ul class="acts"><li>Nine Arch Bridge</li><li>Diyaluma Falls</li><li>Cave swimming at Diya Pokuna</li><li>Little Adam's Peak</li><li>Party night</li></ul>
+            </div>
+          </article>
+        </li>
+
+        <li id="day-6" class="coast rise"><span class="pin" aria-hidden="true"></span>
+          <article class="dcard">
+            <div class="ph"><img src="img/yala-1.webp" alt="A Sri Lankan leopard in Yala National Park" style="--pos:50% 45%" loading="lazy"><span class="cr">Photo: Casey Klebba, CC BY-SA 4.0</span></div>
+            <div class="bd">
+              <p class="meta"><span class="dno num">Day 06</span><span>Wed 17 Mar</span><span>The south</span></p>
+              <h3>Yala</h3>
+              <ul class="acts"><li>Afternoon safari in Yala National Park</li></ul>
+            </div>
+          </article>
+        </li>
+
+        <li id="day-7" class="coast rise"><span class="pin" aria-hidden="true"></span>
+          <article class="dcard">
+            <div class="ph"><img src="https://res.cloudinary.com/ds4xc6fcf/image/upload/f_auto,q_auto,w_800/v1767509226/2023_-_8_cqsmsz.jpg" alt="Surfing lesson on a past ETP" style="--pos:50% 50%" loading="lazy"><span class="cr">Past ETP</span></div>
+            <div class="bd">
+              <p class="meta"><span class="dno num">Day 07</span><span>Thu 18 Mar</span><span>South coast</span></p>
+              <h3>Ahangama</h3>
+              <ul class="acts"><li>Beach day</li><li>Surfing class</li><li>Sunset at Coconut Hill</li></ul>
+            </div>
+          </article>
+        </li>
+
+        <li id="day-8" class="coast rise"><span class="pin" aria-hidden="true"></span>
+          <article class="dcard">
+            <div class="ph"><img class="post" src="img/galle.webp" alt="Galle Fort lighthouse by the ocean" style="--pos:50% 66%" loading="lazy"></div>
+            <div class="bd">
+              <p class="meta"><span class="dno num">Day 08</span><span>Fri 19 Mar</span><span>South coast</span></p>
+              <h3>Galle</h3>
+              <ul class="acts"><li>Galle Fort</li><li>Swimming with turtles at Dalawella</li></ul>
+            </div>
+          </article>
+        </li>
+
+        <li id="day-9" class="rise"><span class="pin" aria-hidden="true"></span>
+          <article class="dcard">
+            <div class="ph"><img src="https://res.cloudinary.com/ds4xc6fcf/image/upload/f_auto,q_auto,w_800/v1767509180/2023_-_1_ymkkwn.jpg" alt="Rotaractors with their club flags on a past ETP" style="--pos:50% 40%" loading="lazy"><span class="cr">Past ETP</span></div>
+            <div class="bd">
+              <p class="meta"><span class="dno num">Day 09</span><span>Sat 20 Mar</span><span>Back to the capital</span></p>
+              <h3>Colombo</h3>
+              <ul class="acts"><li>Last day in the city</li><li>Closing ceremony</li><li>Party night</li></ul>
+            </div>
+          </article>
+        </li>
+
+        <li class="edge"><span class="pin" aria-hidden="true"><svg><use href="#i-plane"/></svg></span><p><b>Sun 21 March</b> · Departures from Colombo</p></li>
+      </ol>
+      <p class="src itin-note">We're also planning an optional community service project with local Interact clubs. Follow <a href="https://instagram.com/escape.to.paradise_rcc" target="_blank" rel="noopener">@escape.to.paradise_rcc</a> for updates.</p>
+    </div>
+  </section>
+
+  <!-- PAST TRIPS -->
+  <section id="places" aria-labelledby="h-places">
+    <div class="wrap">
+      <div class="places-head">
+        <div><p class="kicker">Past trips</p><h2 id="h-places">Every edition, a new set of friends.</h2></div>
+        <p class="lede">Tea estates, waterfalls, safaris and flag nights. A look back at Escape to Paradise with Rotaractors from around the world.</p>
+      </div>
+      <div class="wall" aria-label="Photos from past editions">
+        <figure class="rise"><img src="img/past/2018-8.webp" alt="Rotaractors holding their club and country flags at night" width="900" height="506" loading="lazy"><figcaption>Flag night · 2018</figcaption></figure>
+        <figure class="rise"><img src="img/past/2018-9.webp" alt="The group in front of Ravana Falls near Ella" width="900" height="675" loading="lazy"><figcaption>Ravana Falls · 2018</figcaption></figure>
+        <figure class="rise"><img src="https://res.cloudinary.com/ds4xc6fcf/image/upload/f_auto,q_auto,w_800/v1767509173/rotaractcolombo_1741320157_3582775614816011960_3976884400_gx6hs0.jpg" alt="A traveller at a tea shop" loading="lazy"><figcaption>Tea tasting · 2023–24</figcaption></figure>
+        <figure class="rise"><img src="img/past/2018-7.webp" alt="The group beside their safari jeep" width="900" height="675" loading="lazy"><figcaption>Safari jeep · 2018</figcaption></figure>
+        <figure class="rise"><img src="img/past/2018-2.webp" alt="The group at the Damro tea estate" width="900" height="675" loading="lazy"><figcaption>Tea country · 2018</figcaption></figure>
+        <figure class="rise"><img src="img/past/2018-10.webp" alt="A traveller cheering at Ella railway station" width="900" height="675" loading="lazy"><figcaption>Ella station · 2018</figcaption></figure>
+        <figure class="rise"><img src="img/past/2018-4.webp" alt="The group drinking king coconuts beside the van" width="900" height="675" loading="lazy"><figcaption>King coconut stop · 2018</figcaption></figure>
+        <figure class="rise"><img src="https://res.cloudinary.com/ds4xc6fcf/image/upload/f_auto,q_auto,w_800/v1767509172/rotaractcolombo_1741320157_3582775614824396353_3976884400_qajrej.jpg" alt="Elephants seen on safari" loading="lazy"><figcaption>Safari · 2023–24</figcaption></figure>
+        <figure class="rise"><img src="img/past/2018-3.webp" alt="The group on a misty hillside" width="900" height="506" loading="lazy"><figcaption>Hill country · 2018</figcaption></figure>
+        <figure class="rise"><img src="img/past/2018-1.webp" alt="Travellers sharing tea around a table" width="900" height="675" loading="lazy"><figcaption>Tea break · 2018</figcaption></figure>
+        <figure class="rise"><img src="img/past/2018-6.webp" alt="Travellers jumping off wooden posts" width="900" height="506" loading="lazy"><figcaption>Jump shot · 2018</figcaption></figure>
+        <figure class="rise"><img src="https://res.cloudinary.com/ds4xc6fcf/image/upload/f_auto,q_auto,w_800/v1767521378/IMG_4166_skczxr.jpg" alt="A beach on the south coast" loading="lazy"><figcaption>South coast · past ETP</figcaption></figure>
+        <figure class="rise"><img src="img/past/2018-5.webp" alt="The group posing at a viewpoint" width="900" height="675" loading="lazy"><figcaption>On the road · 2018</figcaption></figure>
+        <a class="wall-more rise" href="https://instagram.com/escape.to.paradise_rcc" target="_blank" rel="noopener"><span class="kicker">More on Instagram</span><b>@escape.to.<wbr>paradise_rcc</b><svg><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PACKAGE + PRICE -->
+  <section class="pkg" id="price" aria-labelledby="h-price">
+    <div class="wrap">
+      <p class="kicker">Participation fee</p>
+      <h2 id="h-price">One fee covers the trip.</h2>
+      <p class="lede" style="margin-top:var(--s4)">Your package is set by the date you submit the registration form.</p>
+
+      <div class="pkg-grid">
+        <div>
+          <div class="tiers">
+            <div class="tier" data-tier="early">
+              <div class="nm">Early Bird <span class="badge" data-badge>Open now</span></div>
+              <div class="pr num">$700<small>USD</small></div>
+              <p class="when2">Form submitted on or before <b>20 December 2026</b>.</p>
+              <div class="count" data-count hidden><b class="num" data-count-n>0</b><span data-count-l>days left</span></div>
+              <a class="btn btn-sun" href="https://forms.gle/svmxs3iqLrAQ8rUz8" target="_blank" rel="noopener">Register at $700</a>
+            </div>
+            <div class="tier" data-tier="regular">
+              <div class="nm">Regular</div>
+              <div class="pr num">$750<small>USD</small></div>
+              <p class="when2">Form submitted from <b>21 December 2026</b> until registration closes on <b>20 January 2027</b>.</p>
+              <a class="btn btn-line" href="https://forms.gle/svmxs3iqLrAQ8rUz8" target="_blank" rel="noopener">Register</a>
+            </div>
+          </div>
+          <div class="tba" style="margin-top:var(--s5)"><svg><use href="#i-clock"/></svg><p><b>Registration closes 20 January 2027.</b> Selection and payment details will be shared with applicants.</p></div>
+        </div>
+
+        <div class="lists">
+          <div class="list yes">
+            <h3>Included <span class="planned on-dark">Planned</span></h3>
+            <ul>
+              <li><svg><use href="#i-check"/></svg>Accommodation</li>
+              <li><svg><use href="#i-check"/></svg>Transport by van</li>
+              <li><svg><use href="#i-check"/></svg>Daily meals (details to be confirmed)</li>
+              <li><svg><use href="#i-check"/></svg>Entrance fees for the whole trip</li>
+            </ul>
+          </div>
+          <div class="list no">
+            <h3>Not included <span class="planned on-dark">Planned</span></h3>
+            <ul>
+              <li><svg><use href="#i-x"/></svg>Airfare</li>
+              <li><svg><use href="#i-x"/></svg>Visa</li>
+              <li><svg><use href="#i-x"/></svg>Travel insurance</li>
+              <li><svg><use href="#i-x"/></svg>Shopping and personal expenses</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO -->
+  <section aria-labelledby="h-who">
+    <div class="wrap">
+      <p class="kicker">Who can join</p>
+      <h2 id="h-who">Made for the Rotaract family.</h2>
+      <div class="who">
+        <div class="who-card rise"><b>Active members</b><span>Open to any active Rotaract or Rotary member.</span></div>
+        <div class="who-card rise"><b class="num">18 to 35</b><span>The planned age range for participants.</span></div>
+        <div class="who-card rise"><b>Up to 8</b><span>Travellers in one small group, from around the world.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORIES -->
+  <section style="padding-top:0" aria-labelledby="h-stories">
+    <div class="wrap">
+      <p class="kicker">From past travellers</p>
+      <h2 id="h-stories">Don't just take our word for it.</h2>
+      <div class="stories">
+        <figure class="vstory rise" style="margin:0">
+          <div class="vwrap">
+            <video preload="none" playsinline poster="media/rodrigo-poster.webp" width="576" height="1024" aria-label="Video testimonial from Rodrigo, ETP 2018">
+              <source src="media/rodrigo-etp2018.mp4" type="video/mp4">
+              <track kind="captions" srclang="en" label="English" src="media/rodrigo-etp2018.en.vtt" default>
+            </video>
+            <div class="vcover">
+              <button class="vplay" type="button" aria-label="Play Rodrigo's video, 36 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button>
+              <p class="vq">“If you are thinking about applying, don't waste your time. Do it now.”</p>
+              <p class="vwho"><b>Rodrigo</b><span>Rotaract São Paulo Barra Funda, Brazil · ETP 2018</span></p>
+            </div>
+          </div>
+        </figure>
+        <figure class="story rise" style="margin:0">
+          <blockquote>"I was part of the ETP in 2024 and it’s been a fantastic journey that I can highly recommend. The trip was an excellent opportunity to not only explore many parts of Sri Lanka, but to also get very interesting insights from the Sri Lankan Rotaractors themselves who have been with us along the journey."</blockquote>
+          <figcaption class="who2"><img src="https://res.cloudinary.com/ds4xc6fcf/image/upload/f_auto,q_auto,w_200/v1770973938/WhatsApp_Image_2026-02-11_at_11.01.05_AM_umfms4.jpg" alt="" loading="lazy"><div><b>Timo</b><span>Rotaract Club Munich International · ETP 2024</span></div></figcaption>
+        </figure>
+        <figure class="story rise" style="margin:0">
+          <blockquote>"Amazing nature and very friendly people. I hope I can come back some day, maybe for more surfing classes and tuk tuk rides! … We clicked very well together as a group and with our hosts."</blockquote>
+          <figcaption class="who2"><img src="https://res.cloudinary.com/ds4xc6fcf/image/upload/f_auto,q_auto,w_200/v1770973937/WhatsApp_Image_2026-02-11_at_11.02.10_AM_wvbquu.jpg" alt="" loading="lazy"><div><b>Justyna</b><span>Rotaract Brussels Coudenberg International · past participant</span></div></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="padding-top:0" aria-labelledby="h-faq">
+    <div class="wrap faq-grid">
+      <div>
+        <p class="kicker">FAQ</p>
+        <h2 id="h-faq">Good to know.</h2>
+        <p class="lede" style="margin-top:var(--s4);font-size:var(--t-md)">Anything else? Email the organising committee at <a href="mailto:etp@rotaractclubofcolombo.org">etp@rotaractclubofcolombo.org</a>.</p>
+      </div>
+      <div class="faq">
+        <details open><summary>Who can take part?<svg><use href="#i-plus"/></svg></summary><div class="a"><p>Rotaractors and Rotarians from around the world. The planned age range is 18 to 35.</p></div></details>
+        <details><summary>How big is the group?<svg><use href="#i-plus"/></svg></summary><div class="a"><p>Up to 8 travellers.</p></div></details>
+        <details><summary>Which price do I pay?<svg><use href="#i-plus"/></svg></summary><div class="a"><p>It depends on the date you submit the registration form: Early Bird is USD 700 on or before 20 December 2026, and Regular is USD 750 from 21 December 2026. Registration closes on 20 January 2027.</p></div></details>
+        <details><summary>What does the fee cover?<svg><use href="#i-plus"/></svg></summary><div class="a"><p><span class="tbd">Planned</span>Accommodation, transport by van, daily meals and entrance fees for the whole trip. It does not cover airfare, visa, travel insurance, shopping or personal expenses. Meal details will be confirmed.</p></div></details>
+        <details><summary>How do I register?<svg><use href="#i-plus"/></svg></summary><div class="a"><p>Fill in the official ETP 2027 registration form (Google Form). You'll need to sign in with a Google account to fill it in.</p><p><a href="https://forms.gle/svmxs3iqLrAQ8rUz8" target="_blank" rel="noopener"><b>Open the registration form →</b></a></p></div></details>
+        <details><summary>How active is the trip?<svg><use href="#i-plus"/></svg></summary><div class="a"><p><span class="tbd">Planned</span>Quite active: the plan includes rock climbs, a safari, surfing and swimming.</p></div></details>
+        <details><summary>What happens after I register?<svg><use href="#i-plus"/></svg></summary><div class="a"><p>The organising committee will contact you with the next steps, including selection and payment details.</p></div></details>
+        <details><summary>What's the day-by-day plan?<svg><use href="#i-plus"/></svg></summary><div class="a"><p><span class="tbd">Planned</span>See <a href="#trip-plan">the plan, day by day</a>. It may change before the trip.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final" aria-labelledby="h-final">
+    <div class="wrap">
+      <div class="final-card">
+        <div class="bg"><img src="https://res.cloudinary.com/ds4xc6fcf/image/upload/f_auto,q_auto,w_1600/v1767509172/rotaractcolombo_1741320157_3582775614816040772_3976884400_ocgbcc.jpg" alt="" loading="lazy"></div>
+        <div class="in">
+          <p class="kicker" style="color:#A8D8C0">Serendib · Pearl of the Indian Ocean</p>
+          <h2 id="h-final">We can't wait to welcome you to our paradise.</h2>
+          <p class="l">Arrive 11 March, programme 12–20 March, depart 21 March 2027. Early Bird USD 700 until 20 December 2026; registration closes 20 January 2027.</p>
+          <div class="ctas">
+            <a class="btn btn-sun" href="https://forms.gle/svmxs3iqLrAQ8rUz8" target="_blank" rel="noopener">Register for ETP 2027 <svg><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-ghost" href="mailto:etp@rotaractclubofcolombo.org"><svg><use href="#i-mail"/></svg>Email the committee</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="contacts" aria-label="Contact the organising committee">
+        <a class="contact" href="mailto:etp@rotaractclubofcolombo.org"><span class="k">Email the committee</span><span class="v">etp@rotaractclubofcolombo.org</span></a>
+        <a class="contact" href="https://instagram.com/escape.to.paradise_rcc" target="_blank" rel="noopener"><span class="k">Instagram</span><span class="v">@escape.to.paradise_rcc</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="logos">
+      <img class="pad" src="https://res.cloudinary.com/ds4xc6fcf/image/upload/f_auto,q_auto,fl_strip_profile,dpr_auto,c_scale,w_300/v1768985501/Untitled_design_4_vkt4q9.png" alt="Rotary International" loading="lazy">
+      <img class="pad" src="https://res.cloudinary.com/ds4xc6fcf/image/upload/f_auto,q_auto,fl_strip_profile,dpr_auto,c_scale,w_300/v1768985501/1_xfhwvn.png" alt="Rotaract" loading="lazy">
+      <img src="https://res.cloudinary.com/ds4xc6fcf/image/upload/f_auto,q_auto,fl_strip_profile,dpr_auto,c_scale,w_300/v1768984509/logo-300x55_a2lqhv.png" alt="Rotaract Club of Colombo" loading="lazy">
+    </div>
+    <div class="fl">
+      <a href="https://instagram.com/escape.to.paradise_rcc" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.rotaractclubofcolombo.org" target="_blank" rel="noopener">Rotaract Club of Colombo</a>
+      <a href="mailto:etp@rotaractclubofcolombo.org">etp@rotaractclubofcolombo.org</a>
+    </div>
+    <p style="flex-basis:100%;margin:0">© 2026 Escape to Paradise. Organised by the Rotaract Club of Colombo. This trip is independently organised and not an official Rotary International event.</p>
+    <p style="flex-basis:100%;margin:0;font-size:12px">Yala photo: <a href="https://commons.wikimedia.org/wiki/File:Sri-lankan-leopard-yala-casey-klebba.jpg" target="_blank" rel="noopener" style="font-weight:500">“Sri Lankan leopard, Yala National Park”</a> by Casey Klebba, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener" style="font-weight:500">CC BY-SA 4.0</a>, cropped.</p>
+  </div>
+</footer>
+
+<div class="mcta" aria-label="Register">
+  <p class="t"><b>12–20 March 2027</b><span data-mcta>Early Bird USD 700</span></p>
+  <a class="btn btn-sun" href="https://forms.gle/svmxs3iqLrAQ8rUz8" target="_blank" rel="noopener">Register</a>
+</div>
+
+<script>
+  // Early Bird state: open on or before 20 Dec 2026 (Sri Lanka time, UTC+5:30); Regular from 21 Dec 2026.
+  (function () {
+    var end = Date.UTC(2026, 11, 20, 18, 30, 0); // 21 Dec 2026 00:00 in Sri Lanka
+    var now = Date.now();
+    var params = new URLSearchParams(location.search);
+    if (params.get('now')) now = Date.parse(params.get('now')); // for previews only
+    var close = Date.UTC(2027, 0, 20, 18, 30, 0); // 21 Jan 2027 00:00 in Sri Lanka
+    var early = now < end;
+    var closed = now >= close;
+    var days = Math.max(0, Math.ceil((end - now) / 86400000));
+    var q = function (s) { return document.querySelector(s); };
+    var hp = q('[data-hero-price]'), hn = q('[data-hero-note]');
+    if (early) {
+      q('[data-days]').textContent = days === 1 ? 'Last day' : days + ' days left';
+      hn.textContent = 'Early Bird · ' + (days === 1 ? 'last day' : days + ' days left');
+      var c = q('[data-count]'); c.hidden = false;
+      q('[data-count-n]').textContent = days; q('[data-count-l]').textContent = days === 1 ? 'day left' : 'days left';
+      q('[data-tier="early"]').classList.add('live');
+    } else {
+      q('[data-price]').innerHTML = '$750<small>USD</small>';
+      q('[data-price-note]').innerHTML = 'Regular fee<br>Early Bird ended 20 Dec 2026';
+      q('[data-mcta]').textContent = 'Regular fee USD 750';
+      hp.textContent = '$750 USD'; hn.textContent = 'Regular fee';
+      var e = q('[data-tier="early"]'); e.classList.add('past'); q('[data-badge]').textContent = 'Closed';
+      e.querySelector('.btn').remove();
+      q('[data-tier="regular"]').classList.add('live');
+      q('[data-tier="regular"] .btn').className = 'btn btn-sun';
+    }
+    if (closed) {
+      document.querySelectorAll('a[href*="forms.gle"]').forEach(function (a) { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); a.style.opacity = '.5'; a.style.pointerEvents = 'none'; a.textContent = 'Registration closed'; });
+      q('[data-mcta]').textContent = 'Registration closed 20 Jan 2027';
+      q('[data-price-note]').innerHTML = 'Registration closed<br>20 Jan 2027';
+      hn.textContent = 'Registration closed';
+    }
+    // Testimonial video: poster + quote until played, native controls after.
+    document.querySelectorAll('.vwrap').forEach(function (w) {
+      var v = w.querySelector('video');
+      w.querySelector('.vplay').addEventListener('click', function () {
+        w.classList.add('playing'); v.controls = true; v.play(); v.focus();
+      });
+      v.addEventListener('ended', function () { w.classList.remove('playing'); v.controls = false; v.load(); });
+    });
+    // One gentle entrance per block, once.
+    var els = document.querySelectorAll('.rise');
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) { els.forEach(function (el) { el.classList.add('in'); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    els.forEach(function (el, i) { el.style.transitionDelay = (i % 3) * 60 + 'ms'; io.observe(el); });
+  })();
 </script>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="./index.tsx"></script>
-  </body>
+</body>
 </html>
