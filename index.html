@@ -147,34 +147,86 @@ section { padding: var(--s9) 0; }
 .collage .c1 { width: 54%; height: 88%; left: 1%; top: 2%; transform: rotate(-3deg); }
 .collage .c2 { width: 50%; height: 82%; right: 1%; bottom: 2%; transform: rotate(2.5deg); }
 
-/* Itinerary: intro + boarding pass, route bar, photo timeline */
+/* Itinerary: intro, route map + boarding pass, snake road of day cards */
 .when { background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); scroll-margin-top: 68px; }
-.when .pass { max-width: 460px; margin: var(--s7) auto 0; background: var(--paper); box-shadow: 0 0 0 1px var(--line), var(--shadow-2); transform: rotate(1.2deg); }
+.when .pass { max-width: 440px; width: 100%; margin: 0 auto; background: var(--paper); box-shadow: 0 0 0 1px var(--line), var(--shadow-2); transform: rotate(1.2deg); }
 .when .perf::before, .when .perf::after { background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); }
 
-.route { list-style: none; margin: var(--s8) 0 0; padding: var(--s5) 0; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr));
-  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.route li { position: relative; }
-.route li::before { content: ""; position: absolute; top: 10px; left: 50%; width: 100%; border-top: 2px dashed var(--line-2); }
-.route li:last-child::before { display: none; }
-.route a { position: relative; display: grid; justify-items: center; text-align: center; gap: 2px; padding: 0 4px; text-decoration: none; border-radius: var(--r-sm); }
-.route .dot { width: 22px; height: 22px; border-radius: 50%; background: var(--paper); box-shadow: inset 0 0 0 2px var(--leaf); display: grid; place-items: center; margin-bottom: 10px;
-  transition: transform var(--d-ui) var(--ease), background-color var(--d-ui) var(--ease); }
-.route .dot::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--leaf); transition: background-color var(--d-ui) var(--ease); }
-.route .coast .dot { box-shadow: inset 0 0 0 2px var(--sun); }
-.route .coast .dot::after { background: var(--sun); }
-.route .n { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--leaf); }
-.route .coast .n { color: var(--sun-ink); }
-.route b { font-family: var(--serif); font-weight: 600; font-size: 17px; line-height: 1.15; letter-spacing: -0.01em; }
-.route .dt { font-size: 12px; font-weight: 600; color: var(--muted); }
 
-/* Snake path: rows run left to right, then right to left; a dashed trail (drawn by the script) links the days */
+/* Route map */
+.when-top { display: grid; grid-template-columns: minmax(0, 460px) minmax(0, 440px); justify-content: center; align-items: center; gap: var(--s8); margin-top: var(--s7); }
+.map { position: relative; margin: 0; padding: 14px 14px 16px; border-radius: var(--r-lg); overflow: hidden;
+  background: linear-gradient(165deg, #E6F2EE 0%, #D3E7E2 100%); box-shadow: 0 0 0 1px var(--line), var(--shadow-2); }
+.map::before { content: ""; position: absolute; inset: 0; background: radial-gradient(rgba(21,77,57,.09) 1px, transparent 1.6px) 0 0 / 14px 14px; pointer-events: none; }
+.map-svg { position: relative; display: block; width: 100%; height: auto; overflow: visible; }
+.map .isl { fill: #FFFDF8; }
+.map .isl-edge { fill: none; stroke: #8DBFA5; stroke-width: 1.4; }
+.map .region { font: italic 500 10px var(--serif); fill: #6E9B83; letter-spacing: .04em; text-anchor: middle; }
+.map .sea { font: italic 500 11px var(--serif); fill: #6E9B8E; text-anchor: middle; letter-spacing: .06em; }
+.map .waves path { fill: none; stroke: #9FC7BC; stroke-width: 1.3; stroke-linecap: round; }
+.map .compass circle { fill: rgba(255,253,248,.7); stroke: #9FC7BC; }
+.map .compass path { fill: var(--sun); }
+.map .compass text { font: 700 9px var(--sans); fill: #5E8C7B; text-anchor: middle; }
+.map .route-base { fill: none; stroke: rgba(21,77,57,.13); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.map .route { fill: none; stroke: var(--sun); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
+.map.armed .route { stroke-dashoffset: 1; }
+.map .route-dash { fill: none; stroke: #FFF4EA; stroke-width: 1.1; stroke-dasharray: 3 5; opacity: .9; }
+.map.armed .route-dash { opacity: 0; }
+.map .ms { cursor: pointer; text-decoration: none; }
+.map .ms-pin { transform-box: fill-box; transform-origin: center; }
+.map .ms-halo { fill: rgba(21,77,57,.14); }
+.map .ms-dot { fill: var(--leaf); stroke: #FFFDF8; stroke-width: 2.5; }
+.map .coast .ms-halo { fill: rgba(242,106,27,.16); }
+.map .coast .ms-dot { fill: var(--sun); }
+.map .ms-n { font: 700 10px var(--sans); fill: #fff; text-anchor: middle; pointer-events: none; }
+.map .ms-l { font: 600 12.5px var(--serif); fill: var(--ink); paint-order: stroke; stroke: #FFFDF8; stroke-width: 3px; stroke-linejoin: round; }
+.map .ms-s { font: 600 9.5px var(--sans); fill: var(--muted); }
+.map .mover { opacity: 0; transition: opacity 600ms var(--ease); pointer-events: none; }
+.map .mv-halo { fill: rgba(242,106,27,.25); }
+.map .mv-dot { fill: #fff; stroke: var(--sun); stroke-width: 3; }
+.map.moving .mover { opacity: 1; }
+.map.moving .mv-halo { animation: mvpulse 1.6s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+.map-key { position: relative; display: flex; justify-content: center; gap: var(--s5); margin-top: 6px; font-size: 12px; font-weight: 600; color: var(--ink-2); }
+.map-key span { display: inline-flex; align-items: center; gap: 6px; }
+.map-key i { width: 10px; height: 10px; border-radius: 50%; background: var(--leaf); }
+.map-key i.sun { background: var(--sun); }
+@keyframes mvpulse { from { transform: scale(.6); opacity: .9; } to { transform: scale(1.8); opacity: 0; } }
+@keyframes wave { from { transform: translateX(-3px); } to { transform: translateX(3px); } }
+@media (prefers-reduced-motion: no-preference) {
+  .map .route { transition: stroke-dashoffset 3.6s linear .5s; }
+  .map .route-dash { transition: opacity 600ms var(--ease) 4.1s; }
+  .map.armed .ms-pin { transform: scale(0); transition: transform 600ms cubic-bezier(.34,1.7,.6,1) calc(.5s + var(--d) * 3.6s); }
+  .map.armed .ms-l { opacity: 0; transition: opacity 500ms var(--ease) calc(.65s + var(--d) * 3.6s); }
+  .map .waves path { animation: wave 3.2s ease-in-out infinite alternate; }
+  .map .waves path:nth-child(2n) { animation-delay: -1.6s; }
+  .map.go .ms-pin { transform: none; }
+  .map.go .ms-l { opacity: 1; }
+  .map .ms:hover .ms-pin, .map .ms:focus-visible .ms-pin { transform: scale(1.18); transition-delay: 0s; transition-duration: 240ms; }
+}
+.map.go .route { stroke-dashoffset: 0; }
+.map.go .route-dash { opacity: .9; }
+
+/* Snake road: rows run left to right, then right to left. The script lays a road above each row,
+   puts a stop on it over every card, and drives a tuk-tuk along it as you scroll. */
 .snake { position: relative; margin-top: var(--s8); padding: 0 52px; }
 .trail { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.trail-line { fill: none; stroke: var(--leaf); stroke-width: 2.5; stroke-dasharray: 10 9; stroke-linecap: round; opacity: .6; }
-.trail-mask { fill: none; stroke: #fff; stroke-width: 12; }
-.trail-marks circle { fill: var(--paper); stroke: var(--leaf); stroke-width: 1.5; }
-.trail-marks path { fill: none; stroke: var(--leaf); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.trail-bed { fill: none; stroke: rgba(21,77,57,.07); stroke-width: 16; stroke-linecap: round; stroke-linejoin: round; }
+.trail-line { fill: none; stroke: var(--leaf); stroke-width: 2.5; stroke-dasharray: 10 9; stroke-linecap: round; opacity: .7; }
+.trail-mask { fill: none; stroke: #fff; stroke-width: 20; }
+.trail-marks .sd-link { stroke: var(--line-2); stroke-width: 2; stroke-dasharray: 2 4; stroke-linecap: round; }
+.trail-marks .sd { fill: var(--paper); stroke: var(--leaf); stroke-width: 2; transition: fill 400ms var(--ease), r 400ms var(--ease); }
+.trail-marks .sd.coast { stroke: var(--sun); }
+.trail-marks .sd.on { fill: var(--leaf); }
+.trail-marks .sd.coast.on { fill: var(--sun); }
+.tuk { opacity: 0; transition: opacity 400ms var(--ease); }
+.tuk.show { opacity: 1; }
+.tuk-turn { transition: transform 320ms var(--ease); transform-box: fill-box; transform-origin: center; }
+.tuk.moving .tuk-bob { animation: bob 220ms ease-in-out infinite alternate; }
+.tuk .wheel { transform-box: fill-box; transform-origin: center; }
+.tuk.moving .wheel { animation: spin 500ms linear infinite; }
+.tuk-shadow { fill: rgba(19,38,29,.14); }
+@keyframes bob { from { transform: translateY(0); } to { transform: translateY(-1.4px); } }
+@keyframes spin { to { transform: rotate(360deg); } }
 .stop { position: relative; z-index: 1; display: flex; width: fit-content; align-items: center; gap: 10px; margin: 0; padding: 7px 16px 7px 7px; background: var(--paper);
   border-radius: var(--r-full); box-shadow: 0 0 0 1px var(--line), var(--shadow-1); font-size: var(--t-sm); color: var(--ink-2); line-height: 1.3; }
 .stop b { color: var(--ink); }
@@ -182,22 +234,30 @@ section { padding: var(--s9) 0; }
 .stop .ic svg { width: 15px; height: 15px; }
 .stop-end { margin-left: auto; }
 .snake[data-end="left"] .stop-end { margin-left: 0; }
-.snake[data-end="center"] .stop { margin-left: auto; margin-right: auto; }
-.itin { --cols: 3; list-style: none; margin: var(--s7) 0; padding: 0; position: relative; z-index: 1; counter-reset: day;
-  display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 72px 60px; }
-.itin > li { display: flex; scroll-margin-top: 96px; counter-increment: day; }
+.itin { --cols: 3; list-style: none; margin: 30px 0 var(--s7); padding: 0; position: relative; z-index: 1; counter-reset: day;
+  display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 96px 60px; }
+.itin > li { display: flex; scroll-margin-top: 120px; counter-increment: day; perspective: 1100px; }
 .itin > li > .dcard { flex: 1; }
 
-.dcard { display: flex; flex-direction: column; background: var(--paper); border-radius: var(--r-lg); overflow: hidden;
-  box-shadow: 0 0 0 1px var(--line), var(--shadow-1); transition: box-shadow var(--d-ui) var(--ease), transform var(--d-ui) var(--ease); }
+.dcard { position: relative; display: flex; flex-direction: column; background: var(--paper); border-radius: var(--r-lg); overflow: hidden;
+  box-shadow: 0 0 0 1px var(--line), var(--shadow-1); transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0px));
+  transition: box-shadow 400ms var(--ease), transform 500ms var(--ease); will-change: transform; }
+.dcard.tilting { transition: box-shadow 400ms var(--ease), transform 90ms linear; }
+.dcard::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: inherit; opacity: 0; transition: opacity 300ms var(--ease);
+  background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 0%), rgba(255,255,255,.28), transparent 45%); }
+.dcard.tilting::after { opacity: 1; }
 .dcard .ph { position: relative; overflow: hidden; background: var(--leaf-soft); aspect-ratio: 3 / 2; }
-.dcard .ph::before { content: counter(day); position: absolute; z-index: 2; left: 12px; top: 12px; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
-  background: var(--paper); color: var(--leaf-deep); font-family: var(--serif); font-weight: 700; font-size: 17px; box-shadow: 0 4px 12px rgba(0,0,0,.18); }
+.dcard .ph::before { content: counter(day); position: absolute; z-index: 2; left: 12px; top: 12px; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--paper); color: var(--leaf-deep); font-family: var(--serif); font-weight: 700; font-size: 18px; box-shadow: 0 4px 12px rgba(0,0,0,.18);
+  transition: background-color 400ms var(--ease), color 400ms var(--ease); }
 .coast .dcard .ph::before { color: var(--sun-ink); }
+.dcard .ph .reg { position: absolute; z-index: 2; right: 12px; top: 14px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #fff;
+  background: rgba(10,26,19,.45); padding: 5px 10px; border-radius: var(--r-full); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 .dcard .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%);
-  transform-origin: var(--pos, 50% 50%); transition: transform 900ms var(--ease); }
-.dcard .ph img.post { transform: scale(var(--z, 1.22)); }
-.dcard .ph .cr { position: absolute; left: 10px; bottom: 10px; font-size: 11px; font-weight: 600; color: #fff; background: rgba(10,26,19,.55); padding: 2px 8px; border-radius: var(--r-full);
+  transform-origin: var(--pos, 50% 50%); transform: scale(calc(var(--z, 1) * var(--kb, 1))) translate(var(--px, 0px), var(--py, 0px));
+  transition: transform 1400ms var(--ease), filter 900ms var(--ease); }
+.dcard .ph img.post { --z: 1.22; }
+.dcard .ph .cr { position: absolute; z-index: 2; left: 10px; bottom: 10px; font-size: 11px; font-weight: 600; color: #fff; background: rgba(10,26,19,.55); padding: 2px 8px; border-radius: var(--r-full);
   -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .dcard .bd { padding: var(--s5) var(--s5) var(--s6); display: flex; flex-direction: column; gap: 6px; }
 .dcard .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
@@ -207,15 +267,27 @@ section { padding: var(--s9) 0; }
 .coast .dcard .meta .dno { color: var(--sun-ink); }
 .dcard h3 { font-size: 30px; line-height: 1.05; letter-spacing: -0.02em; }
 .dcard .acts { list-style: none; margin: var(--s3) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.dcard .acts li { font-size: var(--t-sm); font-weight: 600; line-height: 1.3; color: var(--ink-2); background: var(--sand); padding: 7px 13px; border-radius: var(--r-full); }
+.dcard .acts li { font-size: var(--t-sm); font-weight: 600; line-height: 1.3; color: var(--ink-2); background: var(--sand); padding: 7px 13px; border-radius: var(--r-full);
+  transition: opacity 500ms var(--ease), transform 500ms var(--ease); }
 .coast .dcard .acts li { background: #FBF0E6; }
+/* Arrival: before the tuk-tuk reaches a day its card waits, muted; on arrival it blooms. Only when the script runs. */
+@media (prefers-reduced-motion: no-preference) {
+  .snake.live .itin > li:not(.here) .ph img { filter: saturate(.25) brightness(1.04); --kb: 1.08; }
+  .snake.live .itin > li:not(.here) .acts li { opacity: 0; transform: translateY(8px); }
+  .snake.live .itin > li:not(.here) .dcard { --lift: 10px; box-shadow: 0 0 0 1px var(--line); }
+  .snake.live .itin > li .acts li:nth-child(2) { transition-delay: 70ms; }
+  .snake.live .itin > li .acts li:nth-child(3) { transition-delay: 140ms; }
+  .snake.live .itin > li .acts li:nth-child(4) { transition-delay: 210ms; }
+  .snake.live .itin > li .acts li:nth-child(5) { transition-delay: 280ms; }
+  .itin > li.here .dcard .ph::before { animation: arrive 900ms var(--ease); }
+}
+.itin > li.here .dcard .ph::before { background: var(--leaf); color: #fff; }
+.itin > li.coast.here .dcard .ph::before { background: var(--sun); color: #fff; }
+@keyframes arrive { 0% { transform: scale(.6); box-shadow: 0 0 0 0 rgba(255,253,248,.9); } 45% { transform: scale(1.18); } 100% { transform: scale(1); box-shadow: 0 0 0 16px rgba(255,253,248,0); } }
 .itin-note { max-width: 62ch; margin: var(--s6) auto 0; text-align: center; }
 @media (hover: hover) and (pointer: fine) {
-  .route a:hover .dot { transform: scale(1.18); background: var(--leaf-soft); }
-  .route .coast a:hover .dot { background: var(--sun-soft); }
-  .dcard:hover { box-shadow: 0 0 0 1px var(--line), var(--shadow-2); transform: translateY(-3px); }
-  .dcard:hover .ph img { transform: scale(1.05); }
-  .dcard:hover .ph img.post { transform: scale(calc(var(--z, 1.22) * 1.05)); }
+  .dcard:hover { box-shadow: 0 0 0 1px var(--line), 0 30px 60px -20px rgba(19,38,29,.35); --lift: -6px; }
+  .dcard:hover .ph img { --kb: 1.06; }
 }
 .tba { display: flex; gap: 14px; align-items: flex-start; margin-top: var(--s5); padding: 16px 18px; border-radius: var(--r-md); border: 1.5px dashed var(--line-2); color: var(--ink-2); font-size: var(--t-sm); }
 .tba svg { width: 20px; height: 20px; flex: none; color: var(--sun-ink); margin-top: 1px; }
@@ -392,12 +464,11 @@ footer a { text-decoration: none; font-weight: 600; color: var(--ink-2); }
   .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: var(--s6); padding: var(--s8) 0 var(--s6); min-height: 0; }
   .hero h1 { max-width: 14ch; }
   .when .pass { transform: none; }
-  .route { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 118px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none;
-    margin-left: -20px; margin-right: -20px; padding-left: 8px; padding-right: 8px; overscroll-behavior-x: contain; }
-  .route::-webkit-scrollbar { display: none; }
-  .route li { scroll-snap-align: start; }
-  .itin { --cols: 2; gap: 64px 48px; }
+
+  .itin { --cols: 2; gap: 92px 44px; }
   .snake { padding: 0 40px; }
+  .when-top { grid-template-columns: minmax(0, 1fr); gap: var(--s7); }
+  .map { max-width: 460px; width: 100%; margin: 0 auto; }
   .who { grid-template-columns: minmax(0, 1fr); }
   .stories { grid-template-columns: minmax(0, 1fr); }
   .stories .story { grid-column: auto; }
@@ -416,9 +487,9 @@ footer a { text-decoration: none; font-weight: 600; color: var(--ink-2); }
   .l-long { display: none; } .l-short { display: inline; }
   .hero .wrap { min-height: calc(100svh - 60px - 76px); align-content: end; padding: var(--s8) 0 var(--s6); }
   .hero-img img { object-position: 62% 30%; }
-  .route { margin-left: -16px; margin-right: -16px; grid-auto-columns: 104px; }
-  .itin { --cols: 1; gap: 44px; margin: var(--s6) 0; }
-  .snake { padding: 0; margin-top: var(--s7); }
+  .itin { --cols: 1; gap: 36px; margin: 28px 0; }
+  .snake { padding: 0 0 0 34px; margin-top: var(--s7); }
+  .dcard .ph .reg { font-size: 10px; }
   .dcard { border-radius: var(--r-md); }
   .dcard .bd { padding: var(--s4) var(--s4) var(--s5); }
   .dcard h3 { font-size: 26px; }
@@ -431,7 +502,6 @@ footer a { text-decoration: none; font-weight: 600; color: var(--ink-2); }
   .cd-row b { font-size: 32px; }
   .cd-row span { font-size: 10px; letter-spacing: .06em; }
   .cd { padding: var(--s5) var(--s4); }
-  .route { margin-top: var(--s6); }
   .hero-meta { gap: var(--s3) var(--s5); }
   .hero-meta li:nth-child(3) { display: none; }
   .pass-top .code { font-size: 23px; }
@@ -545,6 +615,30 @@ footer a { text-decoration: none; font-weight: 600; color: var(--ink-2); }
           <p style="margin-top:var(--s5)"><span class="planned">Planned · subject to change</span></p>
         </div>
 
+        <div class="when-top">
+        <figure class="map" aria-label="Route map">
+          <svg class="map-svg" viewBox="20 0 320 440" role="img" aria-labelledby="map-t">
+            <title id="map-t">Route map: Colombo, Sigiriya, Kandy, Nuwara Eliya, Ella, Yala, Ahangama, Galle and back to Colombo</title>
+            <defs>
+              <radialGradient id="map-hill" gradientUnits="userSpaceOnUse" cx="205" cy="290" r="85"><stop offset="0" stop-color="#CFE6D6"/><stop offset="1" stop-color="#CFE6D6" stop-opacity="0"/></radialGradient>
+              <filter id="map-sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#13261D" flood-opacity=".16"/></filter>
+              <clipPath id="map-clip"><path d="M145 22C155.8 22.8 170.3 35.7 180 45C189.7 54.3 196.3 66.8 203 78C209.7 89.2 213.3 100.3 220 112C226.7 123.7 236.3 136.7 243 148C249.7 159.3 253.3 168.8 260 180C266.7 191.2 278 206.2 283 215C288 223.8 286.8 223 290 233C293.2 243 299.5 260.5 302 275C304.5 289.5 307 307.5 305 320C303 332.5 296.7 340.8 290 350C283.3 359.2 274.7 367.8 265 375C255.3 382.2 242.8 388.3 232 393C221.2 397.7 208.8 399.7 200 403C191.2 406.3 186.2 412 179 413C171.8 414 163.5 410.8 157 409C150.5 407.2 145.3 406.8 140 402C134.7 397.2 128.8 388.7 125 380C121.2 371.3 120.2 361.3 117 350C113.8 338.7 108.2 323 106 312C103.8 301 104.5 295.2 104 284C103.5 272.8 103.7 259 103 245C102.3 231 99.2 215.8 100 200C100.8 184.2 106 165 108 150C110 135 109.2 123.3 112 110C114.8 96.7 124.5 81.7 125 70C125.5 58.3 111.7 48 115 40C118.3 32 134.2 21.2 145 22Z"/></clipPath>
+            </defs>
+            <g class="waves"><path d="M36 150q4-4 8 0t8 0t8 0"/><path d="M46 246q4-4 8 0t8 0t8 0"/><path d="M286 104q4-4 8 0t8 0t8 0"/><path d="M316 196q4-4 8 0t8 0t8 0"/><path d="M52 372q4-4 8 0t8 0t8 0"/><path d="M300 262q4-4 8 0t8 0t8 0"/></g>
+            <g class="compass" transform="translate(52 44)"><circle r="15"/><path d="M0-10 4 2H-4z"/><text y="-19">N</text></g>
+            <text class="sea" x="290" y="424">Indian Ocean</text>
+            <path class="isl" d="M145 22C155.8 22.8 170.3 35.7 180 45C189.7 54.3 196.3 66.8 203 78C209.7 89.2 213.3 100.3 220 112C226.7 123.7 236.3 136.7 243 148C249.7 159.3 253.3 168.8 260 180C266.7 191.2 278 206.2 283 215C288 223.8 286.8 223 290 233C293.2 243 299.5 260.5 302 275C304.5 289.5 307 307.5 305 320C303 332.5 296.7 340.8 290 350C283.3 359.2 274.7 367.8 265 375C255.3 382.2 242.8 388.3 232 393C221.2 397.7 208.8 399.7 200 403C191.2 406.3 186.2 412 179 413C171.8 414 163.5 410.8 157 409C150.5 407.2 145.3 406.8 140 402C134.7 397.2 128.8 388.7 125 380C121.2 371.3 120.2 361.3 117 350C113.8 338.7 108.2 323 106 312C103.8 301 104.5 295.2 104 284C103.5 272.8 103.7 259 103 245C102.3 231 99.2 215.8 100 200C100.8 184.2 106 165 108 150C110 135 109.2 123.3 112 110C114.8 96.7 124.5 81.7 125 70C125.5 58.3 111.7 48 115 40C118.3 32 134.2 21.2 145 22Z" filter="url(#map-sh)"/>
+            <rect x="20" y="0" width="320" height="440" fill="url(#map-hill)" clip-path="url(#map-clip)"/>
+            <text class="region" x="252" y="289">Hill country</text>
+            <path class="isl-edge" d="M145 22C155.8 22.8 170.3 35.7 180 45C189.7 54.3 196.3 66.8 203 78C209.7 89.2 213.3 100.3 220 112C226.7 123.7 236.3 136.7 243 148C249.7 159.3 253.3 168.8 260 180C266.7 191.2 278 206.2 283 215C288 223.8 286.8 223 290 233C293.2 243 299.5 260.5 302 275C304.5 289.5 307 307.5 305 320C303 332.5 296.7 340.8 290 350C283.3 359.2 274.7 367.8 265 375C255.3 382.2 242.8 388.3 232 393C221.2 397.7 208.8 399.7 200 403C191.2 406.3 186.2 412 179 413C171.8 414 163.5 410.8 157 409C150.5 407.2 145.3 406.8 140 402C134.7 397.2 128.8 388.7 125 380C121.2 371.3 120.2 361.3 117 350C113.8 338.7 108.2 323 106 312C103.8 301 104.5 295.2 104 284C103.5 272.8 103.7 259 103 245C102.3 231 99.2 215.8 100 200C100.8 184.2 106 165 108 150C110 135 109.2 123.3 112 110C114.8 96.7 124.5 81.7 125 70C125.5 58.3 111.7 48 115 40C118.3 32 134.2 21.2 145 22Z"/>
+            <path class="route-base" d="M106 312C116.8 299.6 186.6 213.3 196 209C205.4 204.7 183.8 264.1 184 276C184.2 287.9 193.1 303 198 308C202.9 313 217.8 310.7 225 318C232.2 325.3 265.6 358.6 258 369C250.4 379.4 176.4 401.5 162 405C147.6 408.5 144.7 409.2 138 398C131.3 386.8 109.8 322.3 106 312"/>
+            <path id="map-route" class="route" d="M106 312C116.8 299.6 186.6 213.3 196 209C205.4 204.7 183.8 264.1 184 276C184.2 287.9 193.1 303 198 308C202.9 313 217.8 310.7 225 318C232.2 325.3 265.6 358.6 258 369C250.4 379.4 176.4 401.5 162 405C147.6 408.5 144.7 409.2 138 398C131.3 386.8 109.8 322.3 106 312" pathLength="1"/>
+            <path class="route-dash" d="M106 312C116.8 299.6 186.6 213.3 196 209C205.4 204.7 183.8 264.1 184 276C184.2 287.9 193.1 303 198 308C202.9 313 217.8 310.7 225 318C232.2 325.3 265.6 358.6 258 369C250.4 379.4 176.4 401.5 162 405C147.6 408.5 144.7 409.2 138 398C131.3 386.8 109.8 322.3 106 312"/>
+            <a href="#day-1" class="ms" style="--d:0.0" aria-label="Day 1 and 9: Colombo"><g class="ms-pin"><circle class="ms-halo" cx="106" cy="312" r="14"/><circle class="ms-dot" cx="106" cy="312" r="9.5"/><text class="ms-n" x="106" y="315.8">1</text></g><text class="ms-l" x="92" y="309" text-anchor="end"><tspan x="92" dy="0">Colombo</tspan><tspan class="ms-s" x="92" dy="12">Days 1 &amp; 9</tspan></text></a><a href="#day-2" class="ms" style="--d:0.245" aria-label="Day 2: Sigiriya"><g class="ms-pin"><circle class="ms-halo" cx="196" cy="209" r="14"/><circle class="ms-dot" cx="196" cy="209" r="9.5"/><text class="ms-n" x="196" y="212.8">2</text></g><text class="ms-l" x="209" y="213" text-anchor="start"><tspan x="209" dy="0">Sigiriya</tspan></text></a><a href="#day-3" class="ms" style="--d:0.371" aria-label="Day 3: Kandy"><g class="ms-pin"><circle class="ms-halo" cx="184" cy="276" r="14"/><circle class="ms-dot" cx="184" cy="276" r="9.5"/><text class="ms-n" x="184" y="279.8">3</text></g><text class="ms-l" x="197" y="280" text-anchor="start"><tspan x="197" dy="0">Kandy</tspan></text></a><a href="#day-4" class="ms" style="--d:0.435" aria-label="Day 4: Nuwara Eliya"><g class="ms-pin"><circle class="ms-halo" cx="198" cy="308" r="14"/><circle class="ms-dot" cx="198" cy="308" r="9.5"/><text class="ms-n" x="198" y="311.8">4</text></g><text class="ms-l" x="187" y="303" text-anchor="end"><tspan x="187" dy="0">Nuwara</tspan><tspan x="187" dy="12">Eliya</tspan></text></a><a href="#day-5" class="ms" style="--d:0.487" aria-label="Day 5: Ella"><g class="ms-pin"><circle class="ms-halo" cx="225" cy="318" r="14"/><circle class="ms-dot" cx="225" cy="318" r="9.5"/><text class="ms-n" x="225" y="321.8">5</text></g><text class="ms-l" x="238" y="322" text-anchor="start"><tspan x="238" dy="0">Ella</tspan></text></a><a href="#day-6" class="ms coast" style="--d:0.6" aria-label="Day 6: Yala"><g class="ms-pin"><circle class="ms-halo" cx="258" cy="369" r="14"/><circle class="ms-dot" cx="258" cy="369" r="9.5"/><text class="ms-n" x="258" y="372.8">6</text></g><text class="ms-l" x="271" y="373" text-anchor="start"><tspan x="271" dy="0">Yala</tspan></text></a><a href="#day-7" class="ms coast" style="--d:0.785" aria-label="Day 7: Ahangama"><g class="ms-pin"><circle class="ms-halo" cx="162" cy="405" r="14"/><circle class="ms-dot" cx="162" cy="405" r="9.5"/><text class="ms-n" x="162" y="408.8">7</text></g><text class="ms-l" x="170" y="428" text-anchor="start"><tspan x="170" dy="0">Ahangama</tspan></text></a><a href="#day-8" class="ms coast" style="--d:0.836" aria-label="Day 8: Galle"><g class="ms-pin"><circle class="ms-halo" cx="138" cy="398" r="14"/><circle class="ms-dot" cx="138" cy="398" r="9.5"/><text class="ms-n" x="138" y="401.8">8</text></g><text class="ms-l" x="125" y="402" text-anchor="end"><tspan x="125" dy="0">Galle</tspan></text></a>
+            <g class="mover"><circle class="mv-halo" r="11"/><circle class="mv-dot" r="5.5"/><animateMotion dur="18s" repeatCount="indefinite" begin="indefinite"><mpath href="#map-route"/></animateMotion></g>
+          </svg>
+          <figcaption class="map-key"><span><i></i>Culture &amp; hill country</span><span><i class="sun"></i>South coast</span></figcaption>
+        </figure>
         <aside class="pass" aria-label="Trip summary">
           <div class="pass-top">
             <div><div class="city">Start</div><div class="code">Colombo</div></div>
@@ -563,28 +657,34 @@ footer a { text-decoration: none; font-weight: 600; color: var(--ink-2); }
             <div class="t" data-price-note>Early Bird until <b>20 Dec 2026</b><br><span data-days></span></div>
           </div>
         </aside>
+        </div>
       </div>
 
-      <ol class="route" aria-label="Route overview">
-        <li><a href="#day-1"><span class="dot"></span><span class="n num">Day 01</span><b>Colombo</b><span class="dt">Fri 12</span></a></li>
-        <li><a href="#day-2"><span class="dot"></span><span class="n num">Day 02</span><b>Sigiriya</b><span class="dt">Sat 13</span></a></li>
-        <li><a href="#day-3"><span class="dot"></span><span class="n num">Day 03</span><b>Kandy</b><span class="dt">Sun 14</span></a></li>
-        <li><a href="#day-4"><span class="dot"></span><span class="n num">Day 04</span><b>Nuwara Eliya</b><span class="dt">Mon 15</span></a></li>
-        <li><a href="#day-5"><span class="dot"></span><span class="n num">Day 05</span><b>Ella</b><span class="dt">Tue 16</span></a></li>
-        <li class="coast"><a href="#day-6"><span class="dot"></span><span class="n num">Day 06</span><b>Yala</b><span class="dt">Wed 17</span></a></li>
-        <li class="coast"><a href="#day-7"><span class="dot"></span><span class="n num">Day 07</span><b>Ahangama</b><span class="dt">Thu 18</span></a></li>
-        <li class="coast"><a href="#day-8"><span class="dot"></span><span class="n num">Day 08</span><b>Galle</b><span class="dt">Fri 19</span></a></li>
-        <li><a href="#day-9"><span class="dot"></span><span class="n num">Day 09</span><b>Colombo</b><span class="dt">Sat 20</span></a></li>
-      </ol>
-
+      
       <div class="snake" id="trip-plan">
-        <svg class="trail" aria-hidden="true"><defs><mask id="trail-m" maskUnits="userSpaceOnUse" x="-50" y="-50" width="4000" height="20000"><path class="trail-mask"/></mask></defs><g mask="url(#trail-m)"><path class="trail-line"/><g class="trail-marks"></g></g></svg>
+        <svg class="trail" aria-hidden="true"><defs><mask id="trail-m" maskUnits="userSpaceOnUse" x="-50" y="-50" width="4000" height="20000"><path class="trail-mask"/></mask></defs><path class="trail-bed"/><g mask="url(#trail-m)"><path class="trail-line"/></g><g class="trail-marks"></g>
+        <g class="tuk"><ellipse class="tuk-shadow" cx="2" cy="1" rx="22" ry="3"/><g class="tuk-turn"><g class="tuk-bob">
+          <path d="M-20-27c0-4 2.5-6.5 6.5-6.5h22c6.5 0 10.5 2.5 12.5 6.5l.6 1h-41.6z" fill="#154D39"/>
+          <path d="M-20-27h7.5v12.5H-20z" fill="#154D39"/>
+          <path d="M-12.5-26h1v11h-1z" fill="#0E3828"/>
+          <path d="M16.6-26h2.6l5 11.5h-3.4z" fill="#CFE8F0"/>
+          <path d="M19.2-26h1.4l5 11.5h-1.4z" fill="#13261D"/>
+          <path d="M-9.5-16.5h11v2.2h-11z" fill="#13261D"/>
+          <circle cx="-3.5" cy="-21.6" r="2.9" fill="#8A5A3B"/><path d="M-7.6-16.4c0-2.8 1.8-4 4.1-4s4.1 1.2 4.1 4z" fill="#5FB8C9"/>
+          <circle cx="10" cy="-21.8" r="2.9" fill="#6B4430"/><path d="M5.9-16.4c0-2.8 1.8-4 4.1-4s4.1 1.2 4.1 4z" fill="#FFFDF8"/>
+          <path d="M13-19.5l4 1.5" stroke="#13261D" stroke-width="1.1" stroke-linecap="round"/>
+          <path d="M-22-15h37c5.5 0 9.5 2.2 11.5 5.5l.8 2.4c.4 1.4-.6 2.6-2 2.6H-20c-1.4 0-2.4-1-2.4-2.4V-13c0-1.2.4-2 2.4-2z" fill="#F26A1B"/>
+          <path d="M-19.5-11.2h29" stroke="#FFD9BF" stroke-width="1.6" stroke-linecap="round" opacity=".85"/>
+          <circle cx="26.2" cy="-10.6" r="1.6" fill="#FFF3C4"/>
+          <g class="wheel"><circle cx="-12" cy="-4.6" r="4.6" fill="#13261D"/><path d="M-12-8.2v7.2M-15.6-4.6h7.2" stroke="#FFFDF8" stroke-width=".9"/></g>
+          <g class="wheel"><circle cx="19.5" cy="-4" r="4" fill="#13261D"/><path d="M19.5-7.1v6.2M16.4-4h6.2" stroke="#FFFDF8" stroke-width=".9"/></g>
+        </g></g></g></svg>
         <p class="stop stop-start"><span class="ic" aria-hidden="true"><svg><use href="#i-plane"/></svg></span><span><b>Thu 11 March</b> · Arrivals in Colombo</span></p>
       <ol class="itin" aria-label="The plan, day by day">
 
         <li id="day-1" class="rise">
           <article class="dcard">
-            <div class="ph"><img class="post" src="img/colombo.webp" alt="Colombo skyline with the Lotus Tower" style="--pos:50% 62%;--z:1.45" loading="lazy"></div>
+            <div class="ph"><span class="reg">The capital</span><img class="post" src="img/colombo.webp" alt="Colombo skyline with the Lotus Tower" style="--pos:50% 62%;--z:1.45" loading="lazy"></div>
             <div class="bd">
               <p class="meta"><span class="dno num">Day 01</span><span>Fri 12 Mar</span><span>The capital</span></p>
               <h3>Colombo</h3>
@@ -595,7 +695,7 @@ footer a { text-decoration: none; font-weight: 600; color: var(--ink-2); }
 
         <li id="day-2" class="rise">
           <article class="dcard">
-            <div class="ph"><img class="post" src="img/sigiriya.webp" alt="Sigiriya rock rising above the forest at sunset" style="--pos:40% 62%;--z:1.45" loading="lazy"></div>
+            <div class="ph"><span class="reg">Cultural Triangle</span><img class="post" src="img/sigiriya.webp" alt="Sigiriya rock rising above the forest at sunset" style="--pos:40% 62%;--z:1.45" loading="lazy"></div>
             <div class="bd">
               <p class="meta"><span class="dno num">Day 02</span><span>Sat 13 Mar</span><span>Cultural Triangle</span></p>
               <h3>Sigiriya</h3>
@@ -606,7 +706,7 @@ footer a { text-decoration: none; font-weight: 600; color: var(--ink-2); }
 
         <li id="day-3" class="rise">
           <article class="dcard">
-            <div class="ph"><img class="post" src="img/kandy.webp" alt="Kandy and its lake from above" style="--pos:50% 62%;--z:1.45" loading="lazy"></div>
+            <div class="ph"><span class="reg">Cultural Triangle</span><img class="post" src="img/kandy.webp" alt="Kandy and its lake from above" style="--pos:50% 62%;--z:1.45" loading="lazy"></div>
             <div class="bd">
               <p class="meta"><span class="dno num">Day 03</span><span>Sun 14 Mar</span><span>Cultural Triangle</span></p>
               <h3>Dambulla &amp; Kandy</h3>
@@ -617,7 +717,7 @@ footer a { text-decoration: none; font-weight: 600; color: var(--ink-2); }
 
         <li id="day-4" class="rise">
           <article class="dcard">
-            <div class="ph"><img class="post" src="img/nuwara-eliya.webp" alt="Tea fields in the hills around Nuwara Eliya" style="--pos:50% 74%;--z:2" loading="lazy"></div>
+            <div class="ph"><span class="reg">Hill country</span><img class="post" src="img/nuwara-eliya.webp" alt="Tea fields in the hills around Nuwara Eliya" style="--pos:50% 74%;--z:2" loading="lazy"></div>
             <div class="bd">
               <p class="meta"><span class="dno num">Day 04</span><span>Mon 15 Mar</span><span>Hill country</span></p>
               <h3>Nuwara Eliya</h3>
@@ -628,7 +728,7 @@ footer a { text-decoration: none; font-weight: 600; color: var(--ink-2); }
 
         <li id="day-5" class="rise">
           <article class="dcard">
-            <div class="ph"><img class="post" src="img/ella.webp" alt="The Nine Arch Bridge in Ella" style="--pos:50% 62%;--z:1.45" loading="lazy"></div>
+            <div class="ph"><span class="reg">Hill country</span><img class="post" src="img/ella.webp" alt="The Nine Arch Bridge in Ella" style="--pos:50% 62%;--z:1.45" loading="lazy"></div>
             <div class="bd">
               <p class="meta"><span class="dno num">Day 05</span><span>Tue 16 Mar</span><span>Hill country</span></p>
               <h3>Ella</h3>
@@ -639,7 +739,7 @@ footer a { text-decoration: none; font-weight: 600; color: var(--ink-2); }
 
         <li id="day-6" class="coast rise">
           <article class="dcard">
-            <div class="ph"><img src="img/yala-1.webp" alt="A Sri Lankan leopard in Yala National Park" style="--pos:50% 45%" loading="lazy"><span class="cr">Photo: Casey Klebba, CC BY-SA 4.0</span></div>
+            <div class="ph"><span class="reg">The south</span><img src="img/yala-1.webp" alt="A Sri Lankan leopard in Yala National Park" style="--pos:50% 45%" loading="lazy"><span class="cr">Photo: Casey Klebba, CC BY-SA 4.0</span></div>
             <div class="bd">
               <p class="meta"><span class="dno num">Day 06</span><span>Wed 17 Mar</span><span>The south</span></p>
               <h3>Yala</h3>
@@ -650,7 +750,7 @@ footer a { text-decoration: none; font-weight: 600; color: var(--ink-2); }
 
         <li id="day-7" class="coast rise">
           <article class="dcard">
-            <div class="ph"><img src="https://res.cloudinary.com/ds4xc6fcf/image/upload/f_auto,q_auto,w_800/v1767509226/2023_-_8_cqsmsz.jpg" alt="Surfing lesson on a past ETP" style="--pos:50% 50%" loading="lazy"><span class="cr">Past ETP</span></div>
+            <div class="ph"><span class="reg">South coast</span><img src="https://res.cloudinary.com/ds4xc6fcf/image/upload/f_auto,q_auto,w_800/v1767509226/2023_-_8_cqsmsz.jpg" alt="Surfing lesson on a past ETP" style="--pos:50% 50%" loading="lazy"><span class="cr">Past ETP</span></div>
             <div class="bd">
               <p class="meta"><span class="dno num">Day 07</span><span>Thu 18 Mar</span><span>South coast</span></p>
               <h3>Ahangama</h3>
@@ -661,7 +761,7 @@ footer a { text-decoration: none; font-weight: 600; color: var(--ink-2); }
 
         <li id="day-8" class="coast rise">
           <article class="dcard">
-            <div class="ph"><img class="post" src="img/galle.webp" alt="Galle Fort lighthouse by the ocean" style="--pos:50% 62%;--z:1.45" loading="lazy"></div>
+            <div class="ph"><span class="reg">South coast</span><img class="post" src="img/galle.webp" alt="Galle Fort lighthouse by the ocean" style="--pos:50% 62%;--z:1.45" loading="lazy"></div>
             <div class="bd">
               <p class="meta"><span class="dno num">Day 08</span><span>Fri 19 Mar</span><span>South coast</span></p>
               <h3>Galle</h3>
@@ -672,7 +772,7 @@ footer a { text-decoration: none; font-weight: 600; color: var(--ink-2); }
 
         <li id="day-9" class="rise">
           <article class="dcard">
-            <div class="ph"><img src="https://res.cloudinary.com/ds4xc6fcf/image/upload/f_auto,q_auto,w_800/v1767509180/2023_-_1_ymkkwn.jpg" alt="Rotaractors with their club flags on a past ETP" style="--pos:50% 40%" loading="lazy"><span class="cr">Past ETP</span></div>
+            <div class="ph"><span class="reg">Back to the capital</span><img src="https://res.cloudinary.com/ds4xc6fcf/image/upload/f_auto,q_auto,w_800/v1767509180/2023_-_1_ymkkwn.jpg" alt="Rotaractors with their club flags on a past ETP" style="--pos:50% 40%" loading="lazy"><span class="cr">Past ETP</span></div>
             <div class="bd">
               <p class="meta"><span class="dno num">Day 09</span><span>Sat 20 Mar</span><span>Back to the capital</span></p>
               <h3>Colombo</h3>
@@ -963,22 +1063,33 @@ footer a { text-decoration: none; font-weight: 600; color: var(--ink-2); }
       }, { threshold: [0, 0.6] }).observe(w);
     });
 
-    // Itinerary snake: place the days in alternating rows and draw the dashed trail between them.
+    // Route map: the route draws in, the stops pop in order, then a marker loops the island.
+    (function () {
+      var map = q('.map'); if (!map) return;
+      map.classList.add('armed');
+      var mover = map.querySelector('animateMotion');
+      function go() {
+        map.classList.add('go');
+        if (reduce || !mover || !mover.beginElement) return;
+        setTimeout(function () { map.classList.add('moving'); mover.beginElement(); }, 4300);
+      }
+      if (reduce || !('IntersectionObserver' in window)) return go();
+      var mo = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { go(); mo.disconnect(); } }, { threshold: 0.35 });
+      mo.observe(map);
+    })();
+
+    // Itinerary road: alternating rows of days with a road above each row. A tuk-tuk drives it as you scroll;
+    // each day's card wakes up when the tuk-tuk reaches its stop.
     (function () {
       var snake = q('.snake'); if (!snake) return;
       var list = snake.querySelector('.itin'), items = [].slice.call(list.children);
-      var line = snake.querySelector('.trail-line'), mask = snake.querySelector('.trail-mask'), marks = snake.querySelector('.trail-marks');
+      var bed = snake.querySelector('.trail-bed'), line = snake.querySelector('.trail-line'), mask = snake.querySelector('.trail-mask'), marks = snake.querySelector('.trail-marks');
+      var tuk = snake.querySelector('.tuk'), turn = snake.querySelector('.tuk-turn');
       var a = snake.querySelector('.stop-start'), b = snake.querySelector('.stop-end');
-      var NS = 'http://www.w3.org/2000/svg', probe = document.createElementNS(NS, 'path');
-      probe.setAttribute('fill', 'none'); snake.querySelector('.trail').appendChild(probe);
-      var keys = [], total = 0, raf = 0;
-      var len = function (d) { probe.setAttribute('d', d); return probe.getTotalLength(); };
-      var chev = function (x, y, dir) {
-        var p = dir === 'r' ? 'M' + (x - 2) + ' ' + (y - 5) + 'l5 5-5 5' : dir === 'l' ? 'M' + (x + 2) + ' ' + (y - 5) + 'l-5 5 5 5' : 'M' + (x - 5) + ' ' + (y - 2) + 'l5 5 5-5';
-        return '<circle cx="' + x + '" cy="' + y + '" r="12"/><path d="' + p + '"/>';
-      };
+      var keys = [], total = 0, arrive = [], dots = [], cols = 1, raf = 0, lastL = -1, stopT = 0, facing = 'r';
+      if (!reduce) snake.classList.add('live');
       function layout() {
-        var cols = parseInt(getComputedStyle(list).getPropertyValue('--cols'), 10) || 1;
+        cols = parseInt(getComputedStyle(list).getPropertyValue('--cols'), 10) || 1;
         var rows = [];
         items.forEach(function (li, i) {
           var r = Math.floor(i / cols), c = i % cols;
@@ -987,53 +1098,95 @@ footer a { text-decoration: none; font-weight: 600; color: var(--ink-2); }
           (rows[r] = rows[r] || []).push(li);
         });
         var lastRight = (rows.length - 1) % 2 === 0;
-        snake.dataset.end = cols === 1 ? 'center' : lastRight ? 'right' : 'left';
+        snake.dataset.end = cols === 1 || !lastRight ? 'left' : 'right';
         var ox = list.offsetLeft, oy = list.offsetTop, L = ox, R = ox + list.offsetWidth;
-        var y0 = a.offsetTop + a.offsetHeight / 2, yE = b.offsetTop + b.offsetHeight / 2;
-        var box = function (el) { return { l: ox + el.offsetLeft, r: ox + el.offsetLeft + el.offsetWidth, t: oy + el.offsetTop, b: oy + el.offsetTop + el.offsetHeight }; };
-        var d, m = '', r = 18;
-        keys = [[0, a.offsetTop]];
+        var box = function (el) { var l = ox + el.offsetLeft, t = oy + el.offsetTop; return { l: l, r: l + el.offsetWidth, t: t, b: t + el.offsetHeight, cx: l + el.offsetWidth / 2 }; };
+        var y0 = a.offsetTop + a.offsetHeight / 2, yE = b.offsetTop + b.offsetHeight / 2, r = 22;
+        var d, m = '', stops = [];
+        keys = [];
+        var cut = function () { line.setAttribute('d', d); return line.getTotalLength(); };
         if (cols === 1) {
-          var cx = (L + R) / 2;
-          d = 'M' + cx + ' ' + (a.offsetTop + a.offsetHeight) + 'V' + b.offsetTop;
-          for (var i = 0; i < items.length - 1; i++) { var p1 = box(items[i]), p2 = box(items[i + 1]); m += chev(cx, (p1.b + p2.t) / 2, 'd'); }
+          var g = L - 17;
+          d = 'M' + L + ' ' + y0 + 'H' + (g + r) + 'Q' + g + ' ' + y0 + ' ' + g + ' ' + (y0 + r) + 'V' + (yE - r) + 'Q' + g + ' ' + yE + ' ' + (g + r) + ' ' + yE + 'H' + L;
+          items.forEach(function (li) { var bx = box(li); stops.push({ x: g, y: bx.t + 34, lx: bx.l, ly: bx.t + 34, coast: li.classList.contains('coast') }); });
+          keys = [[0, y0 - 60]];
         } else {
-          var gx = 26, xL = L - gx, xR = R + gx;
-          var ry = rows.map(function (row) { var bx = box(row[0]); return { y: (bx.t + bx.b) / 2, t: bx.t, b: bx.b, cards: row.map(box) }; });
-          d = 'M' + L + ' ' + y0 + 'H' + (xL + r) + 'Q' + xL + ' ' + y0 + ' ' + xL + ' ' + (y0 + r) + 'V' + (ry[0].y - r) + 'Q' + xL + ' ' + ry[0].y + ' ' + (xL + r) + ' ' + ry[0].y;
-          m += chev(xL, (y0 + ry[0].y) / 2, 'd');
-          keys.push([len(d), ry[0].t]);
-          ry.forEach(function (row, i) {
+          var xL = L - 26, xR = R + 26;
+          var roads = rows.map(function (row, i) { var bx = box(row[0]); return { y: i === 0 ? y0 : bx.t - 48, t: bx.t, h: bx.b - bx.t }; });
+          d = 'M' + (a.offsetLeft + a.offsetWidth) + ' ' + y0;
+          keys = [[0, roads[0].t - 40]];
+          roads.forEach(function (rd, i) {
             var right = i % 2 === 0, x = right ? xR : xL, s = right ? -1 : 1;
-            var cards = row.cards.slice().sort(function (p, q2) { return p.l - q2.l; });
-            for (var k = 0; k < cards.length - 1; k++) m += chev((cards[k].r + cards[k + 1].l) / 2, row.y, right ? 'r' : 'l');
+            rows[i].forEach(function (li) { var bx = box(li); stops.push({ x: bx.cx, y: rd.y, lx: bx.cx, ly: bx.t, coast: li.classList.contains('coast') }); });
             d += 'H' + (x + s * r);
-            keys.push([len(d), row.b]);
-            var ny = i < ry.length - 1 ? ry[i + 1].y : yE;
-            d += 'Q' + x + ' ' + row.y + ' ' + x + ' ' + (row.y + r) + 'V' + (ny - r) + 'Q' + x + ' ' + ny + ' ' + (x + s * r) + ' ' + ny;
-            m += chev(x, (row.b + (i < ry.length - 1 ? ry[i + 1].t : yE)) / 2, 'd');
-            if (i < ry.length - 1) keys.push([len(d), ry[i + 1].t]);
+            keys.push([cut(), rd.t + rd.h * 0.55]);
+            var ny = i < roads.length - 1 ? roads[i + 1].y : yE;
+            d += 'Q' + x + ' ' + rd.y + ' ' + x + ' ' + (rd.y + r) + 'V' + (ny - r) + 'Q' + x + ' ' + ny + ' ' + (x + s * r) + ' ' + ny;
+            if (i < roads.length - 1) keys.push([cut(), roads[i + 1].t - 40]);
             else d += 'H' + (right ? R : L);
           });
         }
-        total = len(d);
-        keys.push([total, b.offsetTop + b.offsetHeight]);
-        line.setAttribute('d', d); mask.setAttribute('d', d); marks.innerHTML = m;
+        total = cut();
+        keys.push([total, b.offsetTop + b.offsetHeight + (cols === 1 ? 40 : 0)]);
+        if (cols === 1) keys[0] = [0, y0 - 60];
+        bed.setAttribute('d', d); mask.setAttribute('d', d);
         mask.style.strokeDasharray = total + ' ' + total;
-        draw();
+        // Where along the road each stop sits.
+        var samples = [];
+        for (var sL = 0; sL <= total; sL += 5) { var pt = line.getPointAtLength(sL); samples.push([sL, pt.x, pt.y]); }
+        arrive = stops.map(function (st) {
+          var best = Infinity, at = 0;
+          samples.forEach(function (sm) { var dd = (sm[1] - st.x) * (sm[1] - st.x) + (sm[2] - st.y) * (sm[2] - st.y); if (dd < best) { best = dd; at = sm[0]; } });
+          return at;
+        });
+        stops.forEach(function (st, k) {
+          m += '<path class="sd-link" d="M' + st.x + ' ' + st.y + (cols === 1 ? 'H' + st.lx : 'V' + st.ly) + '"/>';
+          m += '<circle class="sd' + (st.coast ? ' coast' : '') + '" data-k="' + k + '" cx="' + st.x + '" cy="' + st.y + '" r="7"/>';
+        });
+        marks.innerHTML = m;
+        dots = [].slice.call(marks.querySelectorAll('.sd'));
+        lastL = -1; draw();
       }
       function draw() {
         raf = 0;
-        if (reduce) { mask.style.strokeDashoffset = 0; return; }
-        var y = innerHeight * 0.72 - snake.getBoundingClientRect().top, l = total;
-        for (var i = 0; i < keys.length; i++) {
-          if (y < keys[i][1]) { l = i === 0 ? 0 : keys[i - 1][0] + (keys[i][0] - keys[i - 1][0]) * Math.max(0, y - keys[i - 1][1]) / Math.max(1, keys[i][1] - keys[i - 1][1]); break; }
+        var l = total;
+        if (!reduce) {
+          var y = innerHeight * 0.72 - snake.getBoundingClientRect().top;
+          for (var i = 0; i < keys.length; i++) {
+            if (y < keys[i][1]) { l = i === 0 ? 0 : keys[i - 1][0] + (keys[i][0] - keys[i - 1][0]) * Math.max(0, y - keys[i - 1][1]) / Math.max(1, keys[i][1] - keys[i - 1][1]); break; }
+          }
         }
         mask.style.strokeDashoffset = total - l;
+        items.forEach(function (li, k) { var on = l >= arrive[k] - 2; li.classList.toggle('here', on); if (dots[k]) dots[k].classList.toggle('on', on); });
+        if (reduce) return;
+        var p = line.getPointAtLength(l), ahead = line.getPointAtLength(Math.min(total, l + 6)), back = line.getPointAtLength(Math.max(0, l - 6));
+        var dx = ahead.x - back.x;
+        if (Math.abs(dx) > 1) facing = dx < 0 ? 'l' : 'r';
+        turn.style.transform = cols === 1 ? 'rotate(90deg)' : facing === 'l' ? 'scaleX(-1)' : '';
+        tuk.setAttribute('transform', 'translate(' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + ')' + (cols === 1 ? ' scale(.78)' : ''));
+        tuk.classList.toggle('show', l > 1);
+        if (Math.abs(l - lastL) > 0.5 && lastL >= 0) { tuk.classList.add('moving'); clearTimeout(stopT); stopT = setTimeout(function () { tuk.classList.remove('moving'); }, 160); }
+        lastL = l;
       }
       addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(draw); }, { passive: true });
       if ('ResizeObserver' in window) new ResizeObserver(function () { layout(); }).observe(snake); else addEventListener('resize', layout);
       layout();
+
+      // Cards lean toward the pointer, with a soft glare and a little photo parallax.
+      if (reduce || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+      snake.querySelectorAll('.dcard').forEach(function (c) {
+        c.addEventListener('pointermove', function (e) {
+          var rc = c.getBoundingClientRect(), px = (e.clientX - rc.left) / rc.width - 0.5, py = (e.clientY - rc.top) / rc.height - 0.5;
+          c.classList.add('tilting');
+          c.style.setProperty('--ry', (px * 9).toFixed(2) + 'deg'); c.style.setProperty('--rx', (-py * 7).toFixed(2) + 'deg');
+          c.style.setProperty('--gx', ((px + 0.5) * 100).toFixed(1) + '%'); c.style.setProperty('--gy', ((py + 0.5) * 100).toFixed(1) + '%');
+          c.style.setProperty('--px', (-px * 12).toFixed(1) + 'px'); c.style.setProperty('--py', (-py * 9).toFixed(1) + 'px');
+        });
+        c.addEventListener('pointerleave', function () {
+          c.classList.remove('tilting');
+          ['--ry', '--rx', '--gx', '--gy', '--px', '--py'].forEach(function (k) { c.style.removeProperty(k); });
+        });
+      });
     })();
 
     // One gentle entrance per block, once.
